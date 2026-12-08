@@ -4,7 +4,7 @@ import { createHmac, createHash, timingSafeEqual, randomBytes } from "node:crypt
 export const store = () => getStore({ name: "villa-data", consistency: "strong" });
 export const images = () => getStore({ name: "villa-images", consistency: "strong" });
 
-export const MEMBERS = ["osamah", "iikhd7", "turkikhalil", "osama3tq"];
+export const MEMBERS = ["osamah", "iikhd7", "turkikhalil", "osama3tq", "itssaad1"];
 
 export const json = (obj, status = 200, headers = {}) =>
   new Response(JSON.stringify(obj), {

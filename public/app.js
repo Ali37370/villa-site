@@ -22,6 +22,13 @@ const M = [
     bio_ar:"ستريمر وصانع محتوى سعودي وعضو في قروب الفلة، يقدم محتوى ترفيهيًا عبر البثوث المباشرة والجولات.",
     bio_en:"Saudi streamer and content creator in the Villa group, making entertaining content through live streams and tours.",
     soc:[["kick","osama3tq"],["tt","osama3tq"],["ig","osama3tq"],["sc","oo2_1"],["x","Osama3TQ"]] },
+  { id:"saad", slug:"itssaad1", hd:"itsSaad1", f:10534, since:"2026-02", cats:["Just Chatting","Mimic Party"],
+    ar:"سعد العسيري", en:"Saad Al-Asiri", s_ar:"سعد", s_en:"Saad",
+    bio_ar:"ستريمر وصانع محتوى سعودي بروح عفوية ومرحة، يحوّل المواقف اليومية إلى لحظات ضحك، وجزء من أجواء قروب الفلة.",
+    bio_en:"Saudi streamer and content creator with a spontaneous, fun spirit who turns everyday moments into laughs, and part of the Villa group vibe.",
+    lb_ar:"يُعد سعد العسيري أحد صناع المحتوى والستريمرز السعوديين الذين استطاعوا لفت الأنظار بحضورهم المميز وشخصيتهم العفوية وروحهم المرحة. يتميز سعد بأسلوبه البسيط والقريب من الجمهور، وقدرته على تحويل المواقف اليومية العادية إلى لحظات مليئة بالضحك والمتعة.\n\nوكان لأسامة فايز عسيري دور في بداية رحلة سعد نحو الشهرة والظهور، حيث ساهم وجوده معه في تسليط الضوء عليه وتعريف شريحة أكبر من الجمهور بشخصيته ومحتواه، لتبدأ بعدها ملامح حضوره بالوضوح في ساحة صناعة المحتوى والترفيه الرقمي.\n\nيقدم سعد محتوى متنوعًا عبر البثوث المباشرة ومنصات التواصل الاجتماعي، يجمع فيه بين التفاعل مع المتابعين، والتحديات، والألعاب الجماعية، والمواقف العفوية التي تمنح جمهوره تجربة ترفيهية مختلفة.\n\nويُعتبر سعد جزءًا من أجواء قروب الفلة، حيث تجمعه بأصدقائه لحظات ومواقف صنعت الكثير من الذكريات والضحكات لدى المتابعين. ويتميز حضوره بروحه التفاعلية وقدرته على إضافة الحماس والمتعة إلى الجلسات والتحديات الجماعية.\n\nما يميز سعد ليس مجرد المحتوى الذي يقدمه، بل شخصيته العفوية وتعامله القريب من جمهوره، وهو ما جعله يحظى بمحبة المتابعين ويكون جزءًا من مجتمع ترفيهي يجمعه الشغف والضحك واللحظات الجميلة.\n\nسعد العسيري.. حضور عفوي، روح مرحة، وذكريات تصنع الفلة.",
+    lb_en:"Saad Al-Asiri is one of the Saudi streamers and content creators who caught people's attention with his presence, his spontaneous personality and his fun spirit. His style is simple and close to the audience, and he turns ordinary everyday moments into ones full of laughs.\n\nOsama Fayez Asiri played a part at the start of Saad's rise: being alongside him put Saad in the spotlight and introduced a wider audience to his personality and content.\n\nSaad makes varied content across live streams and social media, mixing chat with his followers, challenges, group games and spontaneous moments.\n\nHe is part of the Villa group vibe, sharing moments with his friends that gave followers plenty of memories and laughs, and he brings energy to the group sessions and challenges.\n\nSaad Al-Asiri: a natural presence, a fun spirit, and memories that make the Villa.",
+    soc:[["kick","itssaad1"],["ig","imsaad.1"],["tt","iisaad1"],["x","imSAAD66"]] },
 ];
 const BASE_DATE = "2026-12-08";
 const P = { kick:["Kick","#2f9e12","K",h=>"https://kick.com/"+h], ig:["Instagram","#c13584","IG",h=>"https://www.instagram.com/"+h],
@@ -31,7 +38,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 
 /* ---------------- words ---------------- */
 const T = {
- ar:{ brand:"قروب الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. أربعة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
+ ar:{ brand:"قروب الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"أقوى الكلبات", clipsP:"الأكثر مشاهدة على كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
@@ -40,7 +47,7 @@ const T = {
   s1h:"البداية: الشقة", s1p:"عاشوا مع بعض في شقة وحدة، ومنها بدأت البثوث المشتركة اللي عرفهم فيها الناس.",
   s2h:"النقلة", s2p:"كبر القروب وكبرت البثوث، فاستأجروا فلة في الرياض تكفي الكل.",
   s3h:"الحين: الفلة", s3p:"كل واحد له غرفته وبثه، والمحتوى المشترك صار أكبر من قبل.",
-  partH:"الرعاة والمتجر", spCta:"تبي تكون راعي لقروب الفلة أو تسوي معهم إعلان؟", followH:"تابع الأربعة على كيك", followP:"لا تفوتك البثوث المشتركة من الفلة.",
+  partH:"الرعاة والمتجر", spCta:"تبي تكون راعي لقروب الفلة أو تسوي معهم إعلان؟", followH:"تابع الخمسة على كيك", followP:"لا تفوتك البثوث المشتركة من الفلة.",
   foot:"قروب الفلة © 2026", design:"تصميم",
   nav:[["members","الأعضاء"],["clips","الكلبات"],["schedule","الجدول"],["fun","العب"],["story","القصة"],["partners","الرعاة"]],
   all:"الكل", followers:"متابع", enter:"ادخل غرفته", follow:"تابع", top:"الأكثر متابعة", live:"لايف", watching:"يشاهدون",
@@ -53,7 +60,7 @@ const T = {
   followOn:n=>`تابع ${n} على كيك`, rank:"ترتيبه في القروب بعدد المتابعين", share:"من مجموع متابعين القروب", since:"على كيك من", kickF:"متابع على كيك",
   hisClips:"كلباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
- en:{ brand:"The Villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Four streamers, each with his own room and stream, all under one roof.",
+ en:{ brand:"The Villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Top clips", clipsP:"Most watched on Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
@@ -62,7 +69,7 @@ const T = {
   s1h:"The start: the apartment", s1p:"They lived together in one apartment, where the shared streams people know them for began.",
   s2h:"The move", s2p:"The group and the streams grew, so they rented a villa in Riyadh big enough for everyone.",
   s3h:"Now: the villa", s3p:"Everyone has his own room and stream, and the shared content is bigger than ever.",
-  partH:"Sponsors & store", spCta:"Want to sponsor the Villa group or run an ad with them?", followH:"Follow all four on Kick", followP:"Don't miss the shared streams from the villa.",
+  partH:"Sponsors & store", spCta:"Want to sponsor the Villa group or run an ad with them?", followH:"Follow all five on Kick", followP:"Don't miss the shared streams from the villa.",
   foot:"The Villa © 2026", design:"Design",
   nav:[["members","Members"],["clips","Clips"],["schedule","Schedule"],["fun","Play"],["story","Story"],["partners","Sponsors"]],
   all:"All", followers:"followers", enter:"Enter his room", follow:"Follow", top:"Most followed", live:"LIVE", watching:"watching",
@@ -88,6 +95,7 @@ const nm = (m) => m[S.lang];
 const short = (m) => m["s_" + S.lang];
 const bio = (m) => { const x = S.data && S.data.members && S.data.members[m.slug]; return (x && (S.lang === "en" ? x.bio_en : x.bio_ar)) || m["bio_" + S.lang]; };
 const photo = (m) => { const x = S.data && S.data.members && S.data.members[m.slug]; return (x && x.photo) || "/img/" + m.id + ".jpg"; };
+const rbio = (m) => { const x = S.data && S.data.members && S.data.members[m.slug]; return (x && (S.lang === "en" ? x.bio_en : x.bio_ar)) || m["lb_" + S.lang] || m["bio_" + S.lang]; };
 const logo = (m) => "/img/" + m.id + ".jpg";
 const fol = (m) => { const l = S.live[m.slug]; return l && typeof l.followers === "number" ? l.followers : m.f; };
 const isLive = (m) => !!(S.live[m.slug] && S.live[m.slug].live);
@@ -111,7 +119,7 @@ function applyLang() {
 $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; try { localStorage.setItem("villa_lang", S.lang); } catch (e) {} applyLang(); route(); };
 
 /* ---------------- villa windows ---------------- */
-const W = [[350,145],[630,145],[280,310],[700,310]];
+const W = [[330,145],[650,145],[280,310],[700,310],[490,145]];
 function renderWins() {
   $("wins").innerHTML = M.map((m, i) => { const [x, y] = W[i], lv = isLive(m);
     return `<g class="win${lv ? " live" : ""}" tabindex="0" role="button" aria-label="${esc(nm(m))}" data-room="${m.id}" transform="translate(${x} ${y})">
@@ -301,7 +309,7 @@ function renderRoom(i) {
     <div class="r-st s"><b class="ltr">${rank} / ${M.length}</b><span>${t("rank")}</span></div>
     <div class="r-st s"><b class="ltr">${share}%</b><span>${t("share")}</span></div>
     <div class="r-st s"><b>${mon(m.since)}</b><span>${t("since")}</span></div></div>
-   <div class="r-grid"><div><h2>${t("about")}</h2><p class="r-bio">${esc(bio(m))}</p><h2>${t("accounts")}</h2>
+   <div class="r-grid"><div><h2>${t("about")}</h2><p class="r-bio">${esc(rbio(m))}</p><h2>${t("accounts")}</h2>
      <div class="soc">${m.soc.map(([k, h]) => { const p = P[k]; return `<a href="${p[3](h)}" target="_blank" rel="noopener"><i style="background:${p[1]}">${p[2]}</i><span>${S.lang === "ar" ? PN[k] : p[0]}<small>${esc(h)}</small></span></a>`; }).join("")}</div>
      <a class="btn k wide" href="${kickUrl(m)}">${t("followOn")(short(m))}</a><button class="btn g wide" type="button" id="share">${t("copy")}</button></div>
     <aside><h2>${t("neighbours")}</h2><div class="nb">${M.filter((o) => o !== m).map((o) => `<a href="#${o.id}"><span class="av" style="background-image:url('${photo(o)}')"></span><span><b>${esc(nm(o))}</b><small class="ltr">@${o.hd}${isLive(o) ? " · 🔴 " + t("live") : ""}</small></span></a>`).join("")}</div></aside></div>
