@@ -1,0 +1,127 @@
+{
+"use strict";
+const MEM = [["osamah","أسامة فايز","osamah"],["iikhd7","خالد","khalid"],["turkikhalil","تركي خليل","turki"],["osama3tq","أسامة العتقي","osama3tq"]];
+const DAYS = ["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const toast = (m) => { const e = $("toast"); e.textContent = m; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2400); };
+const blank = () => ({ members: Object.fromEntries(MEM.map(([s]) => [s, { bio_ar: "", bio_en: "", photo: "", clips: [] }])), schedule: [], gallery: [], sponsors: [], products: [], quotes: [], announce: { ar: "", en: "", link: "" }, contact: "", vote: true });
+let D = blank(), dirty = false, tab = "members";
+const TABS = [["members","الأعضاء"],["schedule","الجدول"],["gallery","المعرض"],["quotes","مين قالها"],["partners","الرعاة والمتجر"],["general","الإعلان والتصويت"]];
+
+function mark() { dirty = true; $("status").textContent = "فيه تعديلات ما انحفظت"; }
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- login ---------- */
+async function boot() {
+  let s = { admin: false };
+  try { s = await (await fetch("/api/login")).json(); } catch (e) {}
+  if (!s.admin) { $("login").hidden = false; if (s.configured === false) $("lerr").textContent = "كلمة السر ما انضبطت في Netlify للحين (VILLA_ADMIN_PASS)."; return; }
+  try { const d = await (await fetch("/api/data", { cache: "no-store" })).json(); if (d && !d.empty) D = Object.assign(blank(), d); } catch (e) {}
+  for (const [s2] of MEM) D.members[s2] = Object.assign({ bio_ar: "", bio_en: "", photo: "", clips: [] }, D.members[s2] || {});
+  $("app").hidden = false; $("bar").hidden = false; render();
+}
+$("lf").onsubmit = async (e) => { e.preventDefault(); $("lerr").textContent = "";
+  const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: $("pw").value }) });
+  if (r.ok) { $("login").hidden = true; boot(); } else $("lerr").textContent = r.status === 429 ? "محاولات كثير، جرّب بعد عشر دقايق." : "كلمة السر غلط."; };
+$("out").onclick = async () => { await fetch("/api/login", { method: "DELETE" }); location.reload(); };
+
+/* ---------- image upload (resized in the browser first) ---------- */
+function pickImage() { return new Promise((res) => { const f = $("file"); f.value = ""; f.onchange = () => res(f.files[0] || null); f.click(); }); }
+async function shrink(file, max = 1600) {
+  const img = await createImageBitmap(file); const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((r) => c.toBlob(r, "image/jpeg", .85));
+}
+async function upload(max) {
+  const f = await pickImage(); if (!f) return null;
+  toast("جاري الرفع…");
+  try { const b = await shrink(f, max); const r = await fetch("/api/upload", { method: "POST", headers: { "content-type": "image/jpeg" }, body: b });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error); toast("انرفعت ✓"); return j.url; }
+  catch (e) { toast("ما انرفعت الصورة: " + e.message); return null; }
+}
+
+/* ---------- panes ---------- */
+const memSel = (v, k) => `<select data-k="${k}">${MEM.map(([s, n]) => `<option value="${s}" ${s === v ? "selected" : ""}>${n}</option>`).join("")}</select>`;
+const P = {
+  members: () => MEM.map(([s, n, id]) => { const m = D.members[s];
+    return `<div class="box" data-m="${s}"><h2><img src="/img/${id}.jpg" alt="">${n}</h2>
+      <div class="ph"><span class="prev" style="background-image:url('${esc(m.photo || "/img/" + id + ".jpg")}')"></span>
+        <div><button class="btn g" type="button" data-act="photo">غيّر الصورة</button> ${m.photo ? `<button class="btn g" type="button" data-act="unphoto">رجّع الشعار</button>` : ""}
+        <p class="hintx">الصورة اللي تطلع في بطاقته وصفحته. لو فاضية يطلع شعاره من كيك.</p></div></div>
+      <label>النبذة بالعربي</label><textarea data-f="bio_ar" placeholder="لو تركتها فاضية تبقى النبذة الحالية">${esc(m.bio_ar)}</textarea>
+      <label>النبذة بالإنجليزي</label><textarea data-f="bio_en" dir="ltr">${esc(m.bio_en)}</textarea>
+      <label>كلبات مثبّتة (روابط كيك أو يوتيوب أو تيك توك)</label>
+      ${m.clips.map((c, i) => `<div class="row"><input data-c="${i}" data-cf="url" dir="ltr" placeholder="https://kick.com/…" value="${esc(c.url)}"><input data-c="${i}" data-cf="title" placeholder="عنوان الكليب" value="${esc(c.title)}"><button class="del" type="button" data-act="delclip" data-i="${i}">حذف</button></div>`).join("")}
+      <button class="btn g add" type="button" data-act="addclip">+ أضف كليب</button></div>`; }).join(""),
+  schedule: () => `<div class="box"><h2>جدول البثوث</h2><p class="hintx">كل سطر موعد بث أسبوعي، بتوقيت السعودية.</p>
+    ${D.schedule.map((r, i) => `<div class="row" data-i="${i}">${memSel(r.m, "m")}<select data-k="d">${DAYS.map((d, j) => `<option value="${j}" ${j === r.d ? "selected" : ""}>${d}</option>`).join("")}</select><input type="time" data-k="t" value="${esc(r.t)}"><input data-k="title" placeholder="وش البث؟ (اختياري)" value="${esc(r.title)}"><button class="del" type="button" data-act="delrow" data-list="schedule" data-i="${i}">حذف</button></div>`).join("")}
+    <button class="btn g add" type="button" data-act="addsched">+ أضف موعد</button></div>`,
+  gallery: () => `<div class="box"><h2>معرض الفلة</h2><p class="hintx">صور من داخل الفلة والبثوث. ترتّبها بالأسهم.</p>
+    <div class="gl">${D.gallery.map((g, i) => `<div class="gi" data-i="${i}"><div class="im" style="background-image:url('${esc(g.url)}')"></div><input data-k="cap" placeholder="وصف الصورة" value="${esc(g.cap)}"><div class="ctl"><button type="button" data-act="up" data-i="${i}" aria-label="قدّم">▲</button><button type="button" data-act="down" data-i="${i}" aria-label="أخّر">▼</button><button type="button" data-act="delrow" data-list="gallery" data-i="${i}" aria-label="حذف" style="color:#ff7b7b">✕</button></div></div>`).join("")}</div>
+    <button class="btn g add" type="button" data-act="addphoto">+ أضف صورة</button></div>`,
+  quotes: () => `<div class="box"><h2>مين قالها؟</h2><p class="hintx">جمل حقيقية قالوها في البثوث، الزوار يخمّنون مين قالها. لازم تكون جملة قالها فعلًا.</p>
+    ${D.quotes.map((q, i) => `<div class="row" data-i="${i}">${memSel(q.m, "m")}<input data-k="text" placeholder="الجملة" value="${esc(q.text)}" style="grid-column:span 2"><button class="del" type="button" data-act="delrow" data-list="quotes" data-i="${i}">حذف</button></div>`).join("")}
+    <button class="btn g add" type="button" data-act="addquote">+ أضف جملة</button></div>`,
+  partners: () => `<div class="box"><h2>الرعاة</h2>
+    ${D.sponsors.map((s, i) => `<div class="row" data-list="sponsors" data-i="${i}"><span class="prev" style="width:46px;height:46px;border-radius:10px;background:var(--bg2) center/contain no-repeat;background-image:url('${esc(s.logo)}')"></span><input data-k="name" placeholder="اسم الراعي" value="${esc(s.name)}"><input data-k="link" dir="ltr" placeholder="https://…" value="${esc(s.link)}"><button class="btn g" type="button" data-act="logo" data-i="${i}">الشعار</button><button class="del" type="button" data-act="delrow" data-list="sponsors" data-i="${i}">حذف</button></div>`).join("")}
+    <button class="btn g add" type="button" data-act="addspon">+ أضف راعي</button></div>
+    <div class="box"><h2>المتجر</h2>
+    ${D.products.map((p, i) => `<div class="row" data-list="products" data-i="${i}"><span class="prev" style="width:46px;height:46px;border-radius:10px;background:var(--bg2) center/cover;background-image:url('${esc(p.img)}')"></span><input data-k="name" placeholder="اسم المنتج" value="${esc(p.name)}"><input data-k="price" placeholder="السعر" value="${esc(p.price)}"><input data-k="link" dir="ltr" placeholder="رابط الشراء https://…" value="${esc(p.link)}"><button class="btn g" type="button" data-act="pimg" data-i="${i}">الصورة</button><button class="del" type="button" data-act="delrow" data-list="products" data-i="${i}">حذف</button></div>`).join("")}
+    <button class="btn g add" type="button" data-act="addprod">+ أضف منتج</button></div>
+    <div class="box"><h2>التواصل للرعاية</h2><label>يطلع تحت قسم الرعاة (إيميل أو حساب)</label><input id="contact" value="${esc(D.contact)}" placeholder="@mawqe3_sa"></div>`,
+  general: () => `<div class="box"><h2>شريط الإعلان</h2><p class="hintx">سطر يطلع فوق الموقع كله، مثل «بث مشترك الليلة الساعة 10». خلّه فاضي عشان يختفي.</p>
+    <label>بالعربي</label><input id="an_ar" value="${esc(D.announce.ar)}"><label>بالإنجليزي</label><input id="an_en" dir="ltr" value="${esc(D.announce.en)}"><label>رابط (اختياري)</label><input id="an_link" dir="ltr" placeholder="https://kick.com/…" value="${esc(D.announce.link)}"></div>
+    <div class="box"><h2>تصويت نجم الأسبوع</h2><label class="chk"><input type="checkbox" id="vote" ${D.vote !== false ? "checked" : ""}> التصويت شغّال</label>
+    <p class="hintx">التصويت يبدأ من جديد كل سبت تلقائيًا.</p><button class="btn g" type="button" data-act="resetvote">صفّر تصويت هالأسبوع</button></div>`,
+};
+function render() {
+  $("atabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" aria-pressed="${k === tab}" data-tab="${k}">${l}</button>`).join("");
+  $("pane").innerHTML = P[tab]();
+}
+$("atabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; render(); } });
+
+/* ---------- edits ---------- */
+$("pane").addEventListener("input", (e) => { const el = e.target;
+  const mb = el.closest("[data-m]");
+  if (mb && el.dataset.f) { D.members[mb.dataset.m][el.dataset.f] = el.value; return mark(); }
+  if (mb && el.dataset.cf) { D.members[mb.dataset.m].clips[+el.dataset.c][el.dataset.cf] = el.value; return mark(); }
+  const row = el.closest("[data-i]");
+  if (row && el.dataset.k) { const list = tab === "schedule" ? "schedule" : tab === "gallery" ? "gallery" : tab === "quotes" ? "quotes" : row.dataset.list;
+    let v = el.value; if (el.dataset.k === "d") v = +v; D[list][+row.dataset.i][el.dataset.k] = v; return mark(); }
+  if (el.id === "contact") { D.contact = el.value; return mark(); }
+  if (el.id === "an_ar" || el.id === "an_en" || el.id === "an_link") { D.announce[el.id.slice(3)] = el.value; return mark(); }
+  if (el.id === "vote") { D.vote = el.checked; return mark(); }
+});
+$("pane").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+$("pane").addEventListener("click", async (e) => { const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act, i = +b.dataset.i;
+  const mb = b.closest("[data-m]"), m = mb && D.members[mb.dataset.m];
+  if (a === "photo") { const u = await upload(900); if (u) { m.photo = u; mark(); render(); } }
+  if (a === "unphoto") { m.photo = ""; mark(); render(); }
+  if (a === "addclip") { m.clips.push({ url: "", title: "" }); mark(); render(); }
+  if (a === "delclip") { m.clips.splice(i, 1); mark(); render(); }
+  if (a === "addsched") { D.schedule.push({ m: "osamah", d: 0, t: "22:00", title: "" }); mark(); render(); }
+  if (a === "addquote") { D.quotes.push({ m: "osamah", text: "" }); mark(); render(); }
+  if (a === "addspon") { D.sponsors.push({ name: "", logo: "", link: "" }); mark(); render(); }
+  if (a === "addprod") { D.products.push({ name: "", price: "", img: "", link: "" }); mark(); render(); }
+  if (a === "addphoto") { const u = await upload(1800); if (u) { D.gallery.push({ url: u, cap: "" }); mark(); render(); } }
+  if (a === "logo") { const u = await upload(400); if (u) { D.sponsors[i].logo = u; mark(); render(); } }
+  if (a === "pimg") { const u = await upload(900); if (u) { D.products[i].img = u; mark(); render(); } }
+  if (a === "delrow") { D[b.dataset.list].splice(i, 1); mark(); render(); }
+  if (a === "up" && i > 0) { const g = D.gallery; [g[i - 1], g[i]] = [g[i], g[i - 1]]; mark(); render(); }
+  if (a === "down" && i < D.gallery.length - 1) { const g = D.gallery; [g[i + 1], g[i]] = [g[i], g[i + 1]]; mark(); render(); }
+  if (a === "resetvote") { const r = await fetch("/api/vote", { method: "DELETE" }); toast(r.ok ? "انصفّر التصويت ✓" : "ما قدرنا نصفّره"); }
+});
+
+/* ---------- save ---------- */
+$("save").onclick = async () => {
+  const b = $("save"); b.disabled = true; $("status").textContent = "جاري الحفظ…";
+  try { const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(D) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+    D = Object.assign(blank(), j.state); dirty = false; $("status").textContent = "انحفظ ✓ وصار في الموقع"; render(); toast("انحفظ ✓"); }
+  catch (e) { $("status").textContent = "ما انحفظ: " + e.message + (String(e.message) === "unauthorized" ? " (ادخل من جديد)" : ""); }
+  b.disabled = false;
+};
+boot();
+}

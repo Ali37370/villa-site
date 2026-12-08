@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم قروب الفلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.adm{max-width:980px;margin:0 auto;padding:24px max(4vw,16px) 120px}
+.adm h1{font-size:40px;margin-bottom:6px}
+.adm .sub{color:var(--mut);margin:0 0 20px}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}
+.atabs button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font:700 14px inherit;font-family:inherit;cursor:pointer}
+.atabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+.box h2{font-size:26px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.box h2 img{width:40px;height:40px;border-radius:50%}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,textarea,select{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--sand);border-color:var(--sand)}
+.row{display:grid;gap:8px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px}
+.row .del{min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:#ff7b7b;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.add{margin-top:6px}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph .prev{width:90px;height:90px;border-radius:14px;background:var(--bg) center/cover;border:1px solid var(--line);flex:none}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gi{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gi .im{aspect-ratio:1;background:#000 center/cover}
+.gi input{border:0;border-radius:0;min-height:40px;font-size:14px}
+.gi .ctl{display:grid;grid-template-columns:1fr 1fr 1fr}
+.gi .ctl button{min-height:40px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:16px}
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bar .in{max-width:980px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.bar span{color:var(--mut);font-size:14px}
+.login{max-width:420px;margin:12vh auto;padding:28px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);text-align:center}
+.login h1{font-size:38px}
+.login p{color:var(--mut)}
+.err{color:#ff7b7b;font-weight:700;min-height:1.5em}
+.hintx{color:var(--mut);font-size:13px;margin:6px 0 0}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;margin:10px 0}
+.chk input{width:22px;min-height:22px}
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <h1>لوحة تحكم الفلة</h1>
+  <p>اكتب كلمة السر عشان تدخل.</p>
+  <form id="lf"><input type="password" id="pw" autocomplete="current-password" required minlength="6" placeholder="كلمة السر"><button class="btn r wide" type="submit">دخول</button></form>
+  <p class="err" id="lerr"></p>
+</div>
+
+<div id="app" class="adm" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>لوحة تحكم الفلة</h1><span><a class="btn g" href="/" target="_blank">افتح الموقع ↗</a> <button class="btn g" id="out" type="button">خروج</button></span></div>
+  <p class="sub">أي تعديل هنا ما يطلع في الموقع إلا بعد ما تضغط «احفظ» تحت.</p>
+  <div class="atabs" id="atabs" role="tablist"></div>
+  <div id="pane"></div>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in"><span id="status">ما فيه تعديلات</span><button class="btn k" id="save" type="button">احفظ التعديلات</button></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast" role="status"></div>
+<script src="/admin.js" defer></script>
+</body>
+</html>
