@@ -205,9 +205,14 @@ function playClip(c) {
     <video controls playsinline autoplay></video><a class="btn g" href="https://kick.com/${c.m.slug}/clips/${esc(c.id)}" target="_blank" rel="noopener">Kick ↗</a></div>`;
   document.body.appendChild(d);
   const v = d.querySelector("video");
-  if (/\.mp4/.test(c.url) || v.canPlayType("application/vnd.apple.mpegurl")) v.src = c.url;
-  else if (window.Hls && window.Hls.isSupported()) { hls = new window.Hls(); hls.loadSource(c.url); hls.attachMedia(v); }
-  else v.src = c.url;
+  const fail = () => { if (d.querySelector(".cfail")) return; v.remove(); const n = document.createElement("p"); n.className = "cfail";
+    n.textContent = S.lang === "en" ? "This clip can't play here. Watch it on Kick." : "الكليب ما اشتغل هنا، شوفه على كيك."; d.querySelector(".mt").after(n); };
+  v.addEventListener("error", fail);
+  if (/\.mp4/.test(c.url)) v.src = c.url;
+  else if (window.Hls && window.Hls.isSupported()) { hls = new window.Hls(); hls.on(window.Hls.Events.ERROR, (e, x) => { if (x.fatal) fail(); }); hls.loadSource(c.url); hls.attachMedia(v); }
+  else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = c.url;
+  else fail();
+  v.play && v.play().catch(() => {});
   d.querySelector(".x").onclick = closeModal; d.addEventListener("click", (e) => { if (e.target === d) closeModal(); });
   d.querySelector(".x").focus();
 }

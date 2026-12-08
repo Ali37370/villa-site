@@ -274,3 +274,4 @@ footer a{color:var(--sand);text-decoration:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clip b{font-size:14px}.clip .play i{width:40px;height:40px}}
 .r-bio{white-space:pre-line}
+.cfail{margin:18px 0;padding:18px;border-radius:12px;background:#1b1822;color:#f4efe6;text-align:center;font-weight:700}
