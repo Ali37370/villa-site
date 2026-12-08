@@ -119,7 +119,7 @@ function applyLang() {
 $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; try { localStorage.setItem("villa_lang", S.lang); } catch (e) {} applyLang(); route(); };
 
 /* ---------------- villa windows ---------------- */
-const W = [[330,145],[650,145],[280,310],[700,310],[490,145]];
+const W = [[490,145],[650,145],[280,310],[700,310],[330,145]];
 function renderWins() {
   $("wins").innerHTML = M.map((m, i) => { const [x, y] = W[i], lv = isLive(m);
     return `<g class="win${lv ? " live" : ""}" tabindex="0" role="button" aria-label="${esc(nm(m))}" data-room="${m.id}" transform="translate(${x} ${y})">
