@@ -49,7 +49,7 @@ const T = {
   s3h:"الحين: الفلة", s3p:"كل واحد له غرفته وبثه، والمحتوى المشترك صار أكبر من قبل.",
   partH:"الرعاة والمتجر", spCta:"تبي تكون راعي لقروب الفلة أو تسوي معهم إعلان؟", followH:"تابع الخمسة على كيك", followP:"لا تفوتك البثوث المشتركة من الفلة.",
   foot:"قروب الفلة © 2026", design:"تصميم",
-  nav:[["members","الأعضاء"],["clips","الكلبات"],["schedule","الجدول"],["fun","العب"],["story","القصة"],["partners","الرعاة"]],
+  nav:[["members","الأعضاء"],["clips","الكلبات"],["schedule","الجدول"],["fun","تصويت"],["games","ألعاب"],["story","القصة"],["partners","الرعاة"]],
   all:"الكل", followers:"متابع", enter:"ادخل غرفته", follow:"تابع", top:"الأكثر متابعة", live:"لايف", watching:"يشاهدون",
   liveNowN:n=>n===1?"واحد لايف الحين":n+" لايف الحين", fnoteLive:"الأرقام مباشرة من كيك", fnoteStatic:"أرقام المتابعين من كيك بتاريخ 8 ديسمبر 2026",
   verified:"موثّق على كيك", noClips:"ما فيه كلبات للحين.", views:"مشاهدة",
@@ -71,7 +71,7 @@ const T = {
   s3h:"Now: the villa", s3p:"Everyone has his own room and stream, and the shared content is bigger than ever.",
   partH:"Sponsors & store", spCta:"Want to sponsor the Villa group or run an ad with them?", followH:"Follow all five on Kick", followP:"Don't miss the shared streams from the villa.",
   foot:"The Villa © 2026", design:"Design",
-  nav:[["members","Members"],["clips","Clips"],["schedule","Schedule"],["fun","Play"],["story","Story"],["partners","Sponsors"]],
+  nav:[["members","Members"],["clips","Clips"],["schedule","Schedule"],["fun","Vote"],["games","Games"],["story","Story"],["partners","Sponsors"]],
   all:"All", followers:"followers", enter:"Enter his room", follow:"Follow", top:"Most followed", live:"LIVE", watching:"watching",
   liveNowN:n=>n+" live now", fnoteLive:"Live numbers from Kick", fnoteStatic:"Kick followers as of 8 Dec 2026",
   verified:"Verified on Kick", noClips:"No clips yet.", views:"views",
@@ -115,6 +115,7 @@ function applyLang() {
   $("mnav").innerHTML = t("nav").map(([id, l]) => `<a href="#${id}">${l}</a>`).join("");
   document.title = t("brand");
   renderAll();
+  window.dispatchEvent(new Event("villa:lang"));
 }
 $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; try { localStorage.setItem("villa_lang", S.lang); } catch (e) {} applyLang(); route(); };
 
@@ -354,6 +355,7 @@ async function loadAll() {
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { S.raceSeen = true; fillBars(); io.disconnect(); } }, { threshold: .3 }); io.observe($("race")); }
 else { S.raceSeen = true; }
 
+window.VILLA = { M, logo, short, lang: () => S.lang };
 applyLang(); route();
 loadAll(); loadLive();
 setInterval(loadLive, 60000);
