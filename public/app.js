@@ -48,7 +48,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 const T = {
  ar:{ brand:"قروب الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
-  membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"أقوى الكلبات", clipsP:"الأكثر مشاهدة على كيك. اضغط وشغّل هنا.",
+  membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
   quizH:"مين صاحب الكليب؟", quizP:"نعرض لك كليب حقيقي من كيك، وانت خمّن من قناة مين.", next:"اللي بعده", saidH:"مين قالها؟", saidP:"جمل قالوها في البثوث. خمّن مين قالها.",
   aboutH:"مين قروب الفلة؟", aboutA:"قروب الفلة خمسة ستريمرز سعوديين على كيك: أسامة فايز وخالد الحربي وتركي خليل وأسامة العتقي وسعد. عرفهم الناس أول باسم «قروب الشقة»، أيام كانوا ساكنين مع بعض في شقة، ومنها طلعت البثوث والمقاطع اللي انتشرت تحت هاشتاق #قروب_الشقه.", aboutB:"محتواهم يومياتهم مع بعض: فقرات طبخ، مقالب، سوالف، ومشاكل البيت اليومية، وطلعات جماعية خارج الرياض مثل جولتهم في جدة التاريخية ورحلة الباحة. والمتابعين يقصّون لحظاتهم من البثوث والسنابات وينشرونها على تيك توك.", aboutC:"لما كبر القروب انتقلوا من الشقة إلى فلة في الرياض، وصار لكل واحد غرفته وبثه، وبدأ اسم «قروب الفلة» ينتشر مع المقاطع الجديدة.", galH:"من داخل الفلة", storyH:"من الشقة إلى الفلة", storyP:"متى فتح كل واحد قناته على كيك",
@@ -60,7 +60,7 @@ const T = {
   nav:[["members","الأعضاء"],["clips","الكلبات"],["schedule","الجدول"],["fun","تصويت"],["games","ألعاب"],["story","القصة"],["partners","الرعاة"]],
   all:"الكل", followers:"متابع", enter:"ادخل غرفته", follow:"تابع", top:"الأكثر متابعة", live:"لايف", watching:"يشاهدون",
   liveNowN:n=>n===1?"واحد لايف الحين":n+" لايف الحين", fnoteLive:"الأرقام مباشرة من كيك", fnoteStatic:"أرقام المتابعين من كيك بتاريخ 8 ديسمبر 2026",
-  verified:"موثّق على كيك", noClips:"ما فيه كلبات للحين.", views:"مشاهدة",
+  verified:"موثّق على كيك", noClips:"ما فيه كلبات للحين.", views:"مشاهدة", sortViews:"الأكثر مشاهدة", sortNew:"الأحدث", more:"عرض المزيد", clipCount:(n)=>`${n.toLocaleString("en-US")} كليب`,
   days:["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"], today:"اليوم", noStream:"ما فيه بث", schedEmpty:"الجدول ينضاف من لوحة التحكم.",
   voted:"صوّتت لـ", voteDone:"شكرًا! صوتك انحسب لهالأسبوع.", voteErr:"ما قدرنا نحسب صوتك، جرّب بعد شوي.", voteOff:"التصويت يشتغل لما ينرفع الموقع.", votes:"صوت",
   right:"صح! 🔥", wrong:"لا، هذا كليب ", score:(a,b)=>`نتيجتك ${a} من ${b}`,
@@ -70,7 +70,7 @@ const T = {
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
  en:{ brand:"The Villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
-  membersH:"The residents", race:"Follower race", clipsH:"Top clips", clipsP:"Most watched on Kick. Tap to play right here.",
+  membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
   quizH:"Whose clip is it?", quizP:"A real Kick clip. Guess whose channel it's from.", next:"Next", saidH:"Who said it?", saidP:"Lines from the streams. Guess who said it.",
   aboutH:"Who is the Villa group?", aboutA:"The Villa group is five Saudi streamers on Kick: Osama Fayez, Khalid Al-Harbi, Turki Khalil, Osama Al-Etqi and Saad. People first knew them as the Apartment group (قروب الشقة), from the days they lived together in one apartment, where the streams and clips that spread under #قروب_الشقه began.", aboutB:"Their content is their days together: cooking segments, pranks, chat, everyday house drama, and group trips outside Riyadh like their tour of historic Jeddah and the trip to Al-Baha. Fans clip their moments from streams and Snapchat and share them on TikTok.", aboutC:"As the group grew they moved from the apartment to a villa in Riyadh, where each has his own room and stream, and the name Villa group started spreading with the new clips.", galH:"Inside the villa", storyH:"From the apartment to the villa", storyP:"When each one opened his Kick channel",
@@ -82,7 +82,7 @@ const T = {
   nav:[["members","Members"],["clips","Clips"],["schedule","Schedule"],["fun","Vote"],["games","Games"],["story","Story"],["partners","Sponsors"]],
   all:"All", followers:"followers", enter:"Enter his room", follow:"Follow", top:"Most followed", live:"LIVE", watching:"watching",
   liveNowN:n=>n+" live now", fnoteLive:"Live numbers from Kick", fnoteStatic:"Kick followers as of 8 Dec 2026",
-  verified:"Verified on Kick", noClips:"No clips yet.", views:"views",
+  verified:"Verified on Kick", noClips:"No clips yet.", views:"views", sortViews:"Most viewed", sortNew:"Newest", more:"Show more", clipCount:(n)=>`${n.toLocaleString("en-US")} clips`,
   days:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"], today:"Today", noStream:"No stream", schedEmpty:"The schedule is added from the dashboard.",
   voted:"You voted for ", voteDone:"Thanks! Your vote counts for this week.", voteErr:"Couldn't count your vote, try again soon.", voteOff:"Voting works once the site is live.", votes:"votes",
   right:"Correct! 🔥", wrong:"Nope, this is a clip from ", score:(a,b)=>`Score ${a} of ${b}`,
@@ -96,7 +96,7 @@ const T = {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const fmt = (n) => Number(n || 0).toLocaleString("en-US");
-const S = { lang:"ar", data:null, live:{}, liveOk:false, clips:{}, vote:null, cat:null, clipTab:null };
+const S = { lang:"ar", data:null, live:{}, liveOk:false, clips:{}, vote:null, cat:null, clipTab:null, clipSort:"views", clipN:12 };
 try { const l = localStorage.getItem("villa_lang"); if (l === "en" || l === "ar") S.lang = l; } catch (e) {}
 const t = (k) => T[S.lang][k];
 const nm = (m) => m[S.lang];
@@ -199,10 +199,15 @@ function renderClips() {
   $("ctabs").innerHTML = tabs.map(([id, l, im]) => `<button type="button" aria-pressed="${S.clipTab === id}" data-tab="${id || ""}">${im ? `<img src="${im}" alt="">` : ""}${esc(l)}</button>`).join("");
   let list = allClips();
   if (S.clipTab) list = list.filter((c) => c.m.id === S.clipTab);
-  list = list.sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, S.clipTab ? 8 : 12);
-  $("cgrid").innerHTML = list.length ? list.map((c) => clipCard(c, !S.clipTab)).join("") : `<div class="empty">${t("noClips")}</div>`;
+  list = list.sort(S.clipSort === "new" ? (a, b) => String(b.at || "").localeCompare(String(a.at || "")) : (a, b) => (b.views || 0) - (a.views || 0));
+  const shown = list.slice(0, S.clipN);
+  $("cbar").innerHTML = `<span class="ccount">${t("clipCount")(list.length)}</span><div class="seg" role="group"><button type="button" data-sort="views" aria-pressed="${S.clipSort === "views"}">${t("sortViews")}</button><button type="button" data-sort="new" aria-pressed="${S.clipSort === "new"}">${t("sortNew")}</button></div>`;
+  $("cgrid").innerHTML = shown.length ? shown.map((c) => clipCard(c, !S.clipTab)).join("") : `<div class="empty">${t("noClips")}</div>`;
+  $("cmore").hidden = list.length <= S.clipN; $("cmore").textContent = t("more");
 }
-$("ctabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.clipTab = b.dataset.tab || null; renderClips(); });
+$("cbar").addEventListener("click", (e) => { const b = e.target.closest("[data-sort]"); if (!b) return; S.clipSort = b.dataset.sort; S.clipN = 12; renderClips(); });
+$("cmore").addEventListener("click", () => { S.clipN += 12; renderClips(); });
+$("ctabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.clipTab = b.dataset.tab || null; S.clipN = 12; renderClips(); });
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-clip]"); if (!b) return; const c = allClips().find((x) => x.id === b.dataset.clip); if (c) playClip(c); });
 let hls = null;
 function closeModal() { const m = document.querySelector(".modal"); if (hls) { hls.destroy(); hls = null; } if (m) m.remove(); }
@@ -353,7 +358,7 @@ async function loadLive() {
   renderWins(); renderMembers(); renderTotals(); if (inRoom) route();
 }
 async function loadAll() {
-  const [data, clips, vote] = await Promise.allSettled([getJSON("/api/data"), getJSON("/api/clips"), getJSON("/api/vote")]);
+  const [data, clips, vote] = await Promise.allSettled([getJSON("/api/data"), getJSON("/clips/seed.json"), getJSON("/api/vote")]);
   if (data.status === "fulfilled" && data.value && !data.value.empty) S.data = data.value;
   if (clips.status === "fulfilled" && clips.value && clips.value.members) S.clips = clips.value.members;
   else { try { S.clips = (await getJSON("/clips/seed.json")).members || {}; } catch (e) {} }

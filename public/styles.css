@@ -372,3 +372,6 @@ footer a{color:var(--sand);text-decoration:none}
 .about h3{font-size:32px;color:var(--sand);margin-bottom:8px}
 .about p{margin:0 0 12px;line-height:1.85}
 .about p:last-child{margin:0}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ccount{color:var(--mut);font-size:14px}
+.cmorew{display:flex;justify-content:center;margin-top:20px}
