@@ -368,3 +368,7 @@ footer a{color:var(--sand);text-decoration:none}
 .seg.wide{flex-wrap:nowrap}
 .seg.wide button{flex:1 1 auto;white-space:nowrap;padding:0 12px}
 @media(max-width:420px){.seg.wide{width:100%}.seg.wide button{padding:0 8px;font-size:13px}}
+.about{max-width:760px;margin:0 0 30px;padding:22px 24px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);border-inline-start:4px solid var(--sand)}
+.about h3{font-size:32px;color:var(--sand);margin-bottom:8px}
+.about p{margin:0 0 12px;line-height:1.85}
+.about p:last-child{margin:0}
