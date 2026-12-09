@@ -14,7 +14,7 @@ async function getToken(id, secret) {
 }
 const cache = { "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, durable, s-maxage=45, stale-while-revalidate=30" };
 export default async () => {
-  const id = process.env.KICK_CLIENT_ID, secret = process.env.KICK_CLIENT_SECRET;
+  const id = (process.env.KICK_CLIENT_ID || "").trim(), secret = (process.env.KICK_CLIENT_SECRET || "").trim();
   if (!id || !secret) return json({ error: "missing_secret" }, 200, cache);
   try {
     const q = MEMBERS.map((s) => "slug=" + encodeURIComponent(s)).join("&");
