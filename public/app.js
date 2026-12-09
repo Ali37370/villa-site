@@ -261,7 +261,8 @@ $("vopts").addEventListener("click", async (e) => { const b = e.target.closest("
 /* ---------------- quizzes ---------------- */
 const Q = { n: 0, ok: 0, cur: null }, SQ = { n: 0, ok: 0, cur: null };
 function newQuiz() {
-  const pool = M.flatMap((m) => (S.clips[m.slug] || []).filter((c) => c.thumb).map((c) => ({ ...c, m })));
+  const okT = (x) => { const t2 = cleanTitle(x).replace(/[هـ\s.؟?!]+/g, ""); return t2.length >= 4 && !/^clip$/i.test(t2); };
+  const pool = M.flatMap((m) => (S.clips[m.slug] || []).slice(0, 60).filter((c) => c.thumb && okT(c.title)).map((c) => ({ ...c, m })));
   if (!pool.length) { $("quiz").hidden = true; return; }
   $("quiz").hidden = false;
   Q.cur = pool[Math.floor(Math.random() * pool.length)]; Q.done = false;
