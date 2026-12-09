@@ -33,6 +33,6 @@ export default async () => {
       };
     }
     return json({ members: out, checked: new Date().toISOString() }, 200, cache);
-  } catch (e) { return json({ error: String(e.message || "fetch_failed") }, 200, cache); }
+  } catch (e) { return json({ error: String(e.message || "fetch_failed"), idHead: id.slice(0, 4), idLen: id.length, secretLen: secret.length }, 200, cache); }
 };
 export const config = { path: "/api/live" };
