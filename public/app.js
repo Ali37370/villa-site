@@ -46,7 +46,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 
 /* ---------------- words ---------------- */
 const T = {
- ar:{ brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", meet:"تعرّف عليهم ↓", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
+ ar:{ brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", meet:"تعرّف عليهم ↓", footP:"خمسة ستريمرز، بيت واحد. من الشقة إلى الفلة.", nowPlaying:"يشتغل الحين: كليب من قناة", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
@@ -57,7 +57,7 @@ const T = {
   s3h:"الحين: الفلة", s3p:"كل واحد له غرفته وبثه، والمحتوى المشترك صار أكبر من قبل.",
   partH:"الرعاة والمتجر", spCta:"تبي تكون راعي لقروب الفلة أو تسوي معهم إعلان؟", followH:"تابع الخمسة على كيك", followP:"لا تفوتك البثوث المشتركة من الفلة.",
   foot:"قروب الفلة © 2026", design:"تصميم",
-  nav:[["members","الأعضاء"],["clips","الكلبات"],["schedule","الجدول"],["fun","تصويت"],["games","ألعاب"],["story","القصة"],["partners","الرعاة"]],
+  nav:[["members","الأعضاء"],["clips","الكليبات"],["schedule","الجدول"],["fun","العب"],["story","القصة"],["partners","الرعاة"]],
   all:"الكل", followers:"متابع", enter:"ادخل غرفته", follow:"تابع", top:"الأكثر متابعة", live:"لايف", watching:"يشاهدون",
   liveNowN:n=>n===1?"واحد لايف الحين":n+" لايف الحين", fnoteLive:"الأرقام مباشرة من كيك", fnoteStatic:"أرقام المتابعين من كيك بتاريخ 8 ديسمبر 2026",
   verified:"موثّق على كيك", noClips:"ما فيه كلبات للحين.", views:"مشاهدة", sortViews:"الأكثر مشاهدة", sortNew:"الأحدث", more:"عرض المزيد", clipCount:(n)=>`${n.toLocaleString("en-US")} كليب`,
@@ -66,9 +66,9 @@ const T = {
   right:"صح! 🔥", wrong:"لا، هذا كليب ", score:(a,b)=>`نتيجتك ${a} من ${b}`,
   back:"→ رجوع للفلة", about:"عنه", accounts:"حساباته", neighbours:"جيرانه في الفلة", copy:"انسخ رابط صفحته", copied:"انتسخ الرابط ✓",
   followOn:n=>`تابع ${n} على كيك`, rank:"ترتيبه في القروب بعدد المتابعين", share:"من مجموع متابعين القروب", since:"على كيك من", kickF:"متابع على كيك",
-  hisClips:"كلباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
+  hisClips:"كليباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
- en:{ brand:"The Villa", kicker:"Five streamers · one house", meet:"Meet them ↓", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
+ en:{ brand:"The Villa", kicker:"Five streamers · one house", meet:"Meet them ↓", footP:"Five streamers, one house. From the apartment to the villa.", nowPlaying:"Now playing: a clip from", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
@@ -79,7 +79,7 @@ const T = {
   s3h:"Now: the villa", s3p:"Everyone has his own room and stream, and the shared content is bigger than ever.",
   partH:"Sponsors & store", spCta:"Want to sponsor the Villa group or run an ad with them?", followH:"Follow all five on Kick", followP:"Don't miss the shared streams from the villa.",
   foot:"The Villa © 2026", design:"Design",
-  nav:[["members","Members"],["clips","Clips"],["schedule","Schedule"],["fun","Vote"],["games","Games"],["story","Story"],["partners","Sponsors"]],
+  nav:[["members","Members"],["clips","Clips"],["schedule","Schedule"],["fun","Play"],["story","Story"],["partners","Sponsors"]],
   all:"All", followers:"followers", enter:"Enter his room", follow:"Follow", top:"Most followed", live:"LIVE", watching:"watching",
   liveNowN:n=>n+" live now", fnoteLive:"Live numbers from Kick", fnoteStatic:"Kick followers as of 8 Dec 2026",
   verified:"Verified on Kick", noClips:"No clips yet.", views:"views", sortViews:"Most viewed", sortNew:"Newest", more:"Show more", clipCount:(n)=>`${n.toLocaleString("en-US")} clips`,
@@ -129,7 +129,28 @@ $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; try { localS
 
 /* ---------------- villa windows ---------------- */
 const W = [[490,145],[650,145],[330,145],[700,310],[280,310]];
+let hbgHls = null, hbgI = 0, hbgTimer = null;
+function heroVideo() {
+  const v = $("hbgv"); if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const picks = M.map((m) => { const c = (S.clips[m.slug] || []).find((x) => x.dur >= 15 && /m3u8|mp4/.test(x.url)); return c && { ...c, m }; }).filter(Boolean);
+  if (!picks.length) return;
+  const play = () => {
+    const c = picks[hbgI % picks.length]; hbgI++;
+    if (hbgHls) { hbgHls.destroy(); hbgHls = null; }
+    v.classList.remove("in");
+    if (window.Hls && window.Hls.isSupported() && /m3u8/.test(c.url)) { hbgHls = new window.Hls({ maxBufferLength: 12, capLevelToPlayerSize: true }); hbgHls.loadSource(c.url); hbgHls.attachMedia(v); }
+    else v.src = c.url;
+    v.oncanplay = () => { v.classList.add("in"); v.play().catch(() => {}); };
+    $("hnow").innerHTML = `<i class="dot"></i>${esc(t("nowPlaying"))} <a href="#${c.m.id}">${esc(short(c.m))}</a>`;
+  };
+  play(); clearInterval(hbgTimer); hbgTimer = setInterval(play, 16000);
+}
+function renderFooter() {
+  $("flinks").innerHTML = t("nav").map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join("");
+  $("fkick").innerHTML = M.map((m) => `<a href="https://kick.com/${m.slug}" target="_blank" rel="noopener"><img src="${logo(m)}" alt=""><span class="ltr">${esc(m.hd)}</span></a>`).join("");
+}
 function renderHero() {
+  renderFooter();
   $("lineupRows").innerHTML = M.map((m) => {
     const L = S.live[m.slug] || {}, f = (S.liveOk && typeof L.followers === "number") ? L.followers : m.f;
     const img = m.full || photo(m);
@@ -395,7 +416,7 @@ async function loadAll() {
   if (clips.status === "fulfilled" && clips.value && clips.value.members) S.clips = clips.value.members;
   else { try { S.clips = (await getJSON("/clips/seed.json")).members || {}; } catch (e) {} }
   if (vote.status === "fulfilled" && vote.value && vote.value.week) S.vote = vote.value;
-  Q.cur = null; SQ.cur = null; renderAll(); route();
+  Q.cur = null; SQ.cur = null; renderAll(); route(); heroVideo();
 }
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { S.raceSeen = true; fillBars(); io.disconnect(); } }, { threshold: .3 }); io.observe($("race")); }
 else { S.raceSeen = true; }

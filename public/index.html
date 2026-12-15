@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قروب الفلة</title>
-<meta name="description" content="قروب الفلة: أسامة فايز، خالد، تركي خليل، وأسامة العتقي. مين لايف الحين، أقوى الكلبات، جدول البثوث، وتصويت نجم الأسبوع.">
+<meta name="description" content="قروب الفلة: أسامة فايز، خالد، تركي خليل، وأسامة العتقي. مين لايف الحين، أقوى الكليبات، جدول البثوث، وتصويت نجم الأسبوع.">
 <meta property="og:title" content="قروب الفلة">
 <meta property="og:description" content="خمسة ستريمرز، فلة وحدة. مين لايف الحين؟">
 <meta property="og:image" content="/img/og.jpg">
@@ -25,7 +25,7 @@
 <div class="announce" id="announce" hidden></div>
 
 <div id="home">
-<header class="hero" id="top"><div class="wrap hintro">
+<header class="hero hvid" id="top"><div class="hbg" aria-hidden="true"><video id="hbgv" muted playsinline autoplay loop preload="none"></video></div><div class="wrap hintro">
   <span class="kicker" data-t="kicker">خمسة ستريمرز · بيت واحد</span>
   <h1 data-t="h1" data-html="1">قروب <span>الفلة</span></h1>
   <p class="lead" data-t="lead">كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.</p>
@@ -33,10 +33,13 @@
     <div class="pill"><span data-t="total">مجموع متابعين القروب على كيك</span><b class="ltr" id="sum">0</b></div>
     <div class="pill lv" id="livenow" hidden><i class="dot"></i><span data-t="livenow">لايف الحين</span><b class="ltr" id="livecount">0</b></div>
   </div>
-  <a class="scrollhint" href="#lineup" data-t="meet">تعرّف عليهم ↓</a>
+  <div class="hctas"><a class="btn r" href="#members" data-t="meet">تعرّف عليهم ↓</a><a class="btn g" href="#villa" data-t="enterVilla">دخول الفلة</a></div>
+  <p class="hnow" id="hnow"></p>
 </div></header>
 
-<section class="lineup" id="lineup"><div class="wrap" id="lineupRows"></div>
+<section class="lineup" id="members"><div class="wrap"><div class="sec-h"><h2 data-t="membersH">سكّان الفلة</h2><p id="fnote"></p></div></div>
+  <div class="wrap" id="lineupRows"></div>
+  <div class="wrap"><div class="race" id="race"><h3 data-t="race">سباق المتابعين</h3><div id="bars"></div></div><div id="filt" hidden></div><div id="grid" hidden></div></div>
   <div class="wrap enterwrap"><a class="btn r enter" href="#villa" data-t="enterVilla">دخول الفلة</a></div>
 </section>
 
@@ -70,15 +73,8 @@
   <div class="hrow"><p class="hint" data-t="hint">اضغط على أي نافذة تفتح غرفة صاحبها</p><button class="btn g" id="rnd" type="button" data-t="rnd">دق الجرس… افتح لي غرفة عشوائية</button></div>
 </div></section>
 
-<section class="band" id="members"><div class="wrap">
-  <div class="sec-h"><h2 data-t="membersH">سكّان الفلة</h2><p id="fnote"></p></div>
-  <div class="filt" id="filt" role="group"></div>
-  <div class="grid" id="grid"></div>
-  <div class="race" id="race"><h3 data-t="race">سباق المتابعين</h3><div id="bars"></div></div>
-</div></section>
-
 <section class="band clips-band" id="clips"><div class="wrap">
-  <div class="sec-h"><h2 data-t="clipsH">أقوى الكلبات</h2><p data-t="clipsP">كل كليبات الفلة من كيك. اضغط وشغّل هنا.</p></div>
+  <div class="sec-h"><h2 data-t="clipsH">أقوى الكليبات</h2><p data-t="clipsP">كل كليبات الفلة من كيك. اضغط وشغّل هنا.</p></div>
   <div class="tabs" id="ctabs" role="group"></div>
   <div class="cbar" id="cbar"></div>
   <div class="cgrid" id="cgrid"></div>
@@ -143,7 +139,11 @@
 
 <main id="room" hidden></main>
 
-<footer><div class="wrap"><span data-t="foot">قروب الفلة © 2026</span><span><span data-t="design">تصميم</span> <a href="https://www.instagram.com/mawqe3_sa" class="ltr">@mawqe3_sa</a></span></div></footer>
+<footer><div class="wrap fgrid">
+  <div class="fbrand"><b data-t="brand">قروب الفلة</b><p data-t="footP">خمسة ستريمرز، بيت واحد. من الشقة إلى الفلة.</p></div>
+  <nav class="flinks" id="flinks" aria-label="footer"></nav>
+  <div class="fkick" id="fkick"></div>
+</div><div class="wrap fbot"><span data-t="foot">قروب الفلة © 2026</span><span><span data-t="design">تصميم</span> <a href="https://www.instagram.com/mawqe3_sa" class="ltr">@mawqe3_sa</a></span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
