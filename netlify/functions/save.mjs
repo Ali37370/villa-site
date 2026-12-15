@@ -26,6 +26,7 @@ export default async (req) => {
     members, schedule, gallery, sponsors, products, quotes,
     announce: { ar: str(a.ar, 140), en: str(a.en, 140), link: url(a.link) },
     contact: str(b.contact, 120),
+    hero: img(b.hero),
     vote: b.vote !== false,
     updated: new Date().toISOString(),
   };

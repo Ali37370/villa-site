@@ -46,7 +46,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 
 /* ---------------- words ---------------- */
 const T = {
- ar:{ brand:"قروب الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
+ ar:{ brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
@@ -68,7 +68,7 @@ const T = {
   followOn:n=>`تابع ${n} على كيك`, rank:"ترتيبه في القروب بعدد المتابعين", share:"من مجموع متابعين القروب", since:"على كيك من", kickF:"متابع على كيك",
   hisClips:"كلباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
- en:{ brand:"The Villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
+ en:{ brand:"The Villa", kicker:"Five streamers · one house", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
@@ -129,6 +129,14 @@ $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; try { localS
 
 /* ---------------- villa windows ---------------- */
 const W = [[490,145],[650,145],[330,145],[700,310],[280,310]];
+function renderHero() {
+  const pic = S.data && S.data.hero;
+  $("hpic").innerHTML = pic
+    ? `<figure class="hphoto"><img src="${esc(pic)}" alt="${esc(t("brand"))}"></figure>`
+    : `<div class="hcollage">${M.map((m, i) => `<a href="#${m.id}" class="hc hc${i}" style="--c:${i}"><img src="${logo(m)}" alt="${esc(m[S.lang] || m.ar)}"><span>${esc(short(m))}</span></a>`).join("")}</div>`;
+  $("hmembers").innerHTML = M.map((m) => { const l = S.live[m.slug] && S.live[m.slug].live;
+    return `<a href="#${m.id}" class="hm${l ? " on" : ""}" title="${esc(short(m))}"><img src="${logo(m)}" alt="">${l ? "<i></i>" : ""}</a>`; }).join("");
+}
 function renderWins() {
   $("wins").innerHTML = M.map((m, i) => { const [x, y] = W[i], lv = isLive(m);
     return `<g class="win${lv ? " live" : ""}" tabindex="0" role="button" aria-label="${esc(nm(m))}" data-room="${m.id}" transform="translate(${x} ${y})">
@@ -326,7 +334,7 @@ function renderStatic() {
   $("chips").innerHTML = M.map((m) => `<a href="${kickUrl(m)}"><img src="${logo(m)}" alt="">${m.hd}</a>`).join("");
   $("tl").innerHTML = [...M].sort((a, b) => (a.since < b.since ? -1 : 1)).map((m) => `<a href="#${m.id}"><img src="${logo(m)}" alt=""><b>${esc(short(m))}</b><small>${mon(m.since)}</small></a>`).join("");
 }
-function renderAll() { renderWins(); renderMembers(); renderTotals(); renderClips(); renderSchedule("week"); renderVote(); renderGallery(); renderPartners(); renderStatic(); if (!Q.cur) newQuiz(); if (!SQ.cur) newSaid(); }
+function renderAll() { renderHero(); renderWins(); renderMembers(); renderTotals(); renderClips(); renderSchedule("week"); renderVote(); renderGallery(); renderPartners(); renderStatic(); if (!Q.cur) newQuiz(); if (!SQ.cur) newSaid(); }
 
 /* ---------------- room pages ---------------- */
 function renderRoom(i) {
@@ -370,7 +378,7 @@ addEventListener("hashchange", () => { inRoom = false; route(); });
 /* ---------------- data loading ---------------- */
 async function loadLive() {
   try { const d = await getJSON("/api/live"); if (d && d.members) { S.live = d.members; S.liveOk = true; } } catch (e) {}
-  renderWins(); renderMembers(); renderTotals(); if (inRoom) route();
+  renderHero(); renderWins(); renderMembers(); renderTotals(); if (inRoom) route();
 }
 async function loadAll() {
   const [data, clips, vote] = await Promise.allSettled([getJSON("/api/data"), getJSON("/clips/seed.json"), getJSON("/api/vote")]);

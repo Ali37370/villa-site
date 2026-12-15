@@ -71,7 +71,9 @@ const P = {
     ${D.products.map((p, i) => `<div class="row" data-list="products" data-i="${i}"><span class="prev" style="width:46px;height:46px;border-radius:10px;background:var(--bg2) center/cover;background-image:url('${esc(p.img)}')"></span><input data-k="name" placeholder="اسم المنتج" value="${esc(p.name)}"><input data-k="price" placeholder="السعر" value="${esc(p.price)}"><input data-k="link" dir="ltr" placeholder="رابط الشراء https://…" value="${esc(p.link)}"><button class="btn g" type="button" data-act="pimg" data-i="${i}">الصورة</button><button class="del" type="button" data-act="delrow" data-list="products" data-i="${i}">حذف</button></div>`).join("")}
     <button class="btn g add" type="button" data-act="addprod">+ أضف منتج</button></div>
     <div class="box"><h2>التواصل للرعاية</h2><label>يطلع تحت قسم الرعاة (إيميل أو حساب)</label><input id="contact" value="${esc(D.contact)}" placeholder="@mawqe3_sa"></div>`,
-  general: () => `<div class="box"><h2>شريط الإعلان</h2><p class="hintx">سطر يطلع فوق الموقع كله، مثل «بث مشترك الليلة الساعة 10». خلّه فاضي عشان يختفي.</p>
+  general: () => `<div class="box"><h2>صورة الواجهة</h2><p class="hintx">الصورة الكبيرة اللي تطلع أول ما يفتح الموقع. حط صورة القروب مع بعض، والأفضل تكون طولية. إذا ما حطيت صورة تطلع شعاراتهم.</p>
+      <div class="ph"><span class="prev" style="background-image:url('${esc(D.hero || "/img/osamah.jpg")}')"></span><button class="btn g" type="button" data-act="hero">ارفع صورة</button>${D.hero ? `<button class="btn g" type="button" data-act="unhero">شيلها</button>` : ""}</div></div>
+    <div class="box"><h2>شريط الإعلان</h2><p class="hintx">سطر يطلع فوق الموقع كله، مثل «بث مشترك الليلة الساعة 10». خلّه فاضي عشان يختفي.</p>
     <label>بالعربي</label><input id="an_ar" value="${esc(D.announce.ar)}"><label>بالإنجليزي</label><input id="an_en" dir="ltr" value="${esc(D.announce.en)}"><label>رابط (اختياري)</label><input id="an_link" dir="ltr" placeholder="https://kick.com/…" value="${esc(D.announce.link)}"></div>
     <div class="box"><h2>تصويت نجم الأسبوع</h2><label class="chk"><input type="checkbox" id="vote" ${D.vote !== false ? "checked" : ""}> التصويت شغّال</label>
     <p class="hintx">التصويت يبدأ من جديد كل سبت تلقائيًا.</p><button class="btn g" type="button" data-act="resetvote">صفّر تصويت هالأسبوع</button></div>`,
@@ -99,6 +101,8 @@ $("pane").addEventListener("click", async (e) => { const b = e.target.closest("[
   const mb = b.closest("[data-m]"), m = mb && D.members[mb.dataset.m];
   if (a === "photo") { const u = await upload(900); if (u) { m.photo = u; mark(); render(); } }
   if (a === "unphoto") { m.photo = ""; mark(); render(); }
+  if (a === "hero") { const u = await upload(1400); if (u) { D.hero = u; mark(); render(); } }
+  if (a === "unhero") { D.hero = ""; mark(); render(); }
   if (a === "addclip") { m.clips.push({ url: "", title: "" }); mark(); render(); }
   if (a === "delclip") { m.clips.splice(i, 1); mark(); render(); }
   if (a === "addsched") { D.schedule.push({ m: "osamah", d: 0, t: "22:00", title: "" }); mark(); render(); }
