@@ -2,35 +2,35 @@
 "use strict";
 /* ---------------- members (defaults; the dashboard can change bios and photos) ---------------- */
 const M = [
-  { id:"osamah", slug:"osamah", hd:"OSAMAH", f:395212, pic:"/img/osamah-p.jpg", since:"2024-04", cats:["Just Chatting","IRL","Call of Duty"],
+  { id:"osamah", slug:"osamah", hd:"OSAMAH", f:395212, pic:"/img/osamah-p.jpg", full:"/img/osamah-full.jpg", since:"2024-04", cats:["Just Chatting","IRL","Call of Duty"],
     ar:"أسامة فايز عسيري", en:"Osama Fayez Asiri", s_ar:"أسامة فايز", s_en:"Osama Fayez",
     bio_ar:"ستريمر ويوتيوبر سعودي وأحد مؤسسي قروب الفلة. كان ستريمر ويوتيوبر في فريق POWR قبل أن يغادره، وكان فاوندر في Mystery Town.",
     bio_en:"Saudi streamer, YouTuber and one of the founders of the Villa group. He was a streamer and YouTuber with team POWR before moving on, and was a founder at Mystery Town.",
     lb_ar:"أسامة فايز عسيري ستريمر ويوتيوبر سعودي، والاسم اللي اجتمع حوله القروب من أيام الشقة إلى الفلة. قناته على تويتش من أكبر القنوات العربية، وقناته على يوتيوب تجاوزت 100 ألف مشترك، واليوم يبث على كيك.\n\nكان ستريمر ويوتيوبر في فريق POWR قبل أن يغادره، وكان فاوندر في Mystery Town.\n\nبثوثه سلسلة يومية مرقّمة تجمع السوالف والألعاب والجولات في الرياض وخارجها، مع فقرات يشاركه فيها الشباب مثل فقرة الطبخ مع خالد وتركي، وضيوف من خارج القروب بين فترة وثانية.",
     lb_en:"Osama Fayez Asiri is a Saudi streamer and YouTuber, and the name the group has gathered around from the Apartment days to the Villa. His Twitch channel is one of the biggest in Arabic, his YouTube channel is past 100K subscribers, and today he streams on Kick.\n\nHe was a streamer and YouTuber with team POWR before moving on, and was a founder at Mystery Town.\n\nHis streams run as a numbered daily series of chat, games and outings in Riyadh and beyond, with segments the guys join in on, like the cooking segment with Khalid and Turki, and guests from outside the group now and then.",
     soc:[["kick","osamah"],["ig","iprx"],["sc","shxwm"],["x","iOSAMAA6"],["tt","osamahf"],["yt","iosamaa6"]] },
-  { id:"khalid", slug:"iikhd7", hd:"iiKhd7", f:42470, pic:"/img/khalid-p.jpg", since:"2023-09", cats:["Just Chatting","Roblox","GTA V"],
+  { id:"khalid", slug:"iikhd7", hd:"iiKhd7", f:42470, pic:"/img/khalid-p.jpg", full:"/img/khalid-full.jpg", since:"2023-09", cats:["Just Chatting","Roblox","GTA V"],
     ar:"خالد بن فهد الحربي", en:"Khalid bin Fahad Al-Harbi", s_ar:"خالد", s_en:"Khalid",
     bio_ar:"ستريمر سعودي على كيك ومن أبرز وجوه قروب الشقة ثم الفلة، معروف بمقالبه ومواقفه مع أسامة فايز.",
     bio_en:"Saudi Kick streamer and one of the best-known faces of the Apartment and then the Villa, known for his pranks and moments with Osama Fayez.",
     lb_ar:"خالد بن فهد الحربي، المعروف بـ iiKhd7، ستريمر سعودي يبث على كيك، وصار من أكثر الوجوه حضورًا في قروب الشقة ثم قروب الفلة.\n\nعلى تيك توك ينزل مقاطع من يومياته مع أسامة فايز، ومنها مقالب انتشرت وحصدت عشرات الآلاف من الإعجابات، وجمهوره يقص من بثوثه ومن سناباته مع الشباب.\n\nيبث سوالف وألعاب، ويشارك أسامة في فقراته مثل فقرة الطبخ، ويطلع مع تركي في كثير من المواقف اللي يتداولها المتابعين.",
     lb_en:"Khalid bin Fahad Al-Harbi, known as iiKhd7, is a Saudi streamer on Kick and one of the most present faces in the Apartment group and then the Villa.\n\nOn TikTok he posts moments from his days with Osama Fayez, including pranks that spread and drew tens of thousands of likes, and fans clip his streams and his Snapchat moments with the guys.\n\nHe streams chat and games, joins Osama's segments like the cooking segment, and pairs up with Turki in many of the moments followers share.",
     soc:[["kick","iikhd7"],["x","iiKhd7"],["ig","iikhd7"],["tt","iikhd00"]] },
-  { id:"turki", slug:"turkikhalil", hd:"TurkiKhalil", f:11977, pic:"/img/turki-p.jpg", since:"2026-02", cats:["Just Chatting","Call of Duty"],
+  { id:"turki", slug:"turkikhalil", hd:"TurkiKhalil", f:11977, pic:"/img/turki-p.jpg", full:"/img/turki-full.jpg", since:"2026-02", cats:["Just Chatting","Call of Duty"],
     ar:"تركي خليل الحربي", en:"Turki Khalil Al-Harbi", s_ar:"تركي خليل", s_en:"Turki Khalil",
     bio_ar:"ستريمر على كيك ومن شباب قروب الشقة اللي انتقلوا للفلة، برز من خلال ظهوره في بثوث أسامة فايز.",
     bio_en:"Kick streamer and one of the Apartment guys who moved to the Villa, who stood out through his appearances on Osama Fayez's streams.",
     lb_ar:"تركي خليل ستريمر يبث على كيك باسم TurkiKhalil، وواحد من شباب قروب الشقة اللي انتقلوا للفلة.\n\nبرز من خلال ظهوره في بثوث أسامة فايز وفقراته، مثل فقرة الطبخ مع خالد، ومن مقاطع السناب اللي يتداولها المتابعين له مع خالد.\n\nقناته على كيك تكبر من بث لبث، ويقدم فيها سوالف وألعاب.",
     lb_en:"Turki Khalil streams on Kick as TurkiKhalil and is one of the Apartment group who moved to the Villa.\n\nHe stood out through his appearances in Osama Fayez's streams and segments, like the cooking segment with Khalid, and through the Snapchat clips with Khalid that followers pass around.\n\nHis Kick channel grows stream by stream, with chat and games.",
     soc:[["kick","turkikhalil"],["ig","_trti02"],["tt","trki002"],["x","itrki5"],["sc","t-rr3"]] },
-  { id:"osama3tq", slug:"osama3tq", hd:"OSAMA3TQ", f:13316, pic:"/img/osama3tq-p.jpg", since:"2025-12", cats:["Just Chatting","Roblox","Scam With Your Friends"],
+  { id:"osama3tq", slug:"osama3tq", hd:"OSAMA3TQ", f:13316, pic:"/img/osama3tq-p.jpg", full:"/img/osama3tq-full.jpg", since:"2025-12", cats:["Just Chatting","Roblox","Scam With Your Friends"],
     ar:"أسامة نايف العتقي", en:"Osama Naif Al-Etqi", s_ar:"أسامة العتقي", s_en:"Osama Al-Etqi",
     bio_ar:"ستريمر سعودي على كيك وعضو في قروب الشقة ثم الفلة، يرافق أسامة وخالد في البثوث والجولات.",
     bio_en:"Saudi Kick streamer and member of the Apartment and then the Villa, who joins Osama and Khalid on streams and outings.",
     lb_ar:"أسامة نايف العتقي، المعروف بـ 3TQ، ستريمر سعودي يبث على كيك، وعضو في قروب الشقة ثم قروب الفلة.\n\nيطلع مع أسامة فايز وخالد في البثوث والجولات، ومنها رحلة الشباب إلى الباحة اللي انتشرت مقاطعها، وفي مقاطع القروب الجماعية على تيك توك.\n\nيقدم في قناته سوالف وألعاب جماعية مثل Roblox وScam With Your Friends.",
     lb_en:"Osama Naif Al-Etqi, known as 3TQ, is a Saudi streamer on Kick and a member of the Apartment group and then the Villa.\n\nHe appears with Osama Fayez and Khalid in streams and outings, including the trip to Al-Baha whose clips spread, and in the group's clips on TikTok.\n\nOn his channel he does chat and group games like Roblox and Scam With Your Friends.",
     soc:[["kick","osama3tq"],["tt","osama3tq"],["ig","osama3tq"],["sc","oo2_1"],["x","Osama3TQ"]] },
-  { id:"saad", slug:"itssaad1", hd:"itsSaad1", f:10534, pic:"/img/saad-p.jpg", since:"2026-02", cats:["Just Chatting","Mimic Party"],
+  { id:"saad", slug:"itssaad1", hd:"itsSaad1", f:10534, pic:"/img/saad-p.jpg", full:"/img/saad-full.jpg", since:"2026-02", cats:["Just Chatting","Mimic Party"],
     ar:"سعد العسيري", en:"Saad Al-Asiri", s_ar:"سعد", s_en:"Saad",
     bio_ar:"ستريمر وصانع محتوى سعودي بروح عفوية ومرحة، يحوّل المواقف اليومية إلى لحظات ضحك، وجزء من أجواء قروب الفلة.",
     bio_en:"Saudi streamer and content creator with a spontaneous, fun spirit who turns everyday moments into laughs, and part of the Villa group vibe.",
@@ -46,7 +46,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 
 /* ---------------- words ---------------- */
 const T = {
- ar:{ brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
+ ar:{ brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", meet:"تعرّف عليهم ↓", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
@@ -68,7 +68,7 @@ const T = {
   followOn:n=>`تابع ${n} على كيك`, rank:"ترتيبه في القروب بعدد المتابعين", share:"من مجموع متابعين القروب", since:"على كيك من", kickF:"متابع على كيك",
   hisClips:"كلباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
- en:{ brand:"The Villa", kicker:"Five streamers · one house", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
+ en:{ brand:"The Villa", kicker:"Five streamers · one house", meet:"Meet them ↓", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
@@ -130,12 +130,21 @@ $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; try { localS
 /* ---------------- villa windows ---------------- */
 const W = [[490,145],[650,145],[330,145],[700,310],[280,310]];
 function renderHero() {
-  const pic = S.data && S.data.hero;
-  $("hpic").innerHTML = pic
-    ? `<figure class="hphoto"><img src="${esc(pic)}" alt="${esc(t("brand"))}"></figure>`
-    : `<div class="hcollage">${M.map((m, i) => `<a href="#${m.id}" class="hc hc${i}" style="--c:${i}"><img src="${photo(m)}" alt="${esc(m[S.lang] || m.ar)}"><span>${esc(short(m))}</span></a>`).join("")}</div>`;
-  $("hmembers").innerHTML = M.map((m) => { const l = S.live[m.slug] && S.live[m.slug].live;
-    return `<a href="#${m.id}" class="hm${l ? " on" : ""}" title="${esc(short(m))}"><img src="${logo(m)}" alt="">${l ? "<i></i>" : ""}</a>`; }).join("");
+  $("lineupRows").innerHTML = M.map((m) => {
+    const L = S.live[m.slug] || {}, f = (S.liveOk && typeof L.followers === "number") ? L.followers : m.f;
+    const img = m.full || photo(m);
+    return `<article class="lrow${L.live ? " on" : ""}" id="p-${m.id}">
+      <div class="ltext">
+        ${L.live ? `<span class="lbadge"><i class="dot"></i>${esc(t("live"))}${L.viewers ? ` · <b class="ltr">${Number(L.viewers).toLocaleString("en-US")}</b>` : ""}</span>` : ""}
+        <h2>${esc(nm(m))}</h2>
+        <div class="lhd ltr">@${esc(m.hd)} <span class="vf">✓</span></div>
+        <p>${esc(bio(m))}</p>
+        <div class="lstats"><div><b class="ltr">${Number(f).toLocaleString("en-US")}</b><span>${esc(t("followersL"))}</span></div><div><b>${esc(mon(m.since))}</b><span>${esc(t("sinceL"))}</span></div></div>
+        <div class="lcats">${m.cats.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+        <div class="lacts"><a class="btn r" href="#${m.id}">${esc(t("enter"))}</a><a class="btn g" href="https://kick.com/${m.slug}" target="_blank" rel="noopener">${esc(L.live ? t("watchNow") : t("follow"))}</a></div>
+      </div>
+      <a class="lpic" href="#${m.id}" aria-label="${esc(nm(m))}"><img src="${esc(img)}" alt="${esc(nm(m))}" loading="lazy"><img class="llogo" src="${logo(m)}" alt=""></a>
+    </article>`; }).join("");
 }
 function renderWins() {
   $("wins").innerHTML = M.map((m, i) => { const [x, y] = W[i], lv = isLive(m);
