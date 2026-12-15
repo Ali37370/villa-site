@@ -50,7 +50,7 @@ const T = {
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
-  quizH:"مين صاحب الكليب؟", quizP:"نعرض لك كليب حقيقي من كيك، وانت خمّن من قناة مين.", next:"اللي بعده", saidH:"مين قالها؟", saidP:"جمل قالوها في البثوث. خمّن مين قالها.",
+  quizH:"مين صاحب الكليب؟", quizP:"نشغّل لك كليب حقيقي من كيك، وانت خمّن من قناة مين. ارفع الصوت من الكليب.", next:"اللي بعده", saidH:"مين قالها؟", saidP:"جمل قالوها في البثوث. خمّن مين قالها.",
   aboutH:"مين قروب الفلة؟", aboutA:"قروب الفلة خمسة ستريمرز سعوديين على كيك: أسامة فايز وخالد الحربي وتركي خليل وأسامة العتقي وسعد. عرفهم الناس أول باسم «قروب الشقة»، أيام كانوا ساكنين مع بعض في شقة، ومنها طلعت البثوث والمقاطع اللي انتشرت تحت هاشتاق #قروب_الشقه.", aboutB:"محتواهم يومياتهم مع بعض: فقرات طبخ، مقالب، سوالف، ومشاكل البيت اليومية، وطلعات جماعية خارج الرياض مثل جولتهم في جدة التاريخية ورحلة الباحة. والمتابعين يقصّون لحظاتهم من البثوث والسنابات وينشرونها على تيك توك.", aboutC:"لما كبر القروب انتقلوا من الشقة إلى فلة في الرياض، وصار لكل واحد غرفته وبثه، وبدأ اسم «قروب الفلة» ينتشر مع المقاطع الجديدة.", galH:"من داخل الفلة", storyH:"من الشقة إلى الفلة", storyP:"متى فتح كل واحد قناته على كيك",
   s1h:"البداية: الشقة", s1p:"عاشوا مع بعض في شقة وحدة، ومنها بدأت البثوث المشتركة اللي عرفهم فيها الناس.",
   s2h:"النقلة", s2p:"كبر القروب وكبرت البثوث، فاستأجروا فلة في الرياض تكفي الكل.",
@@ -72,7 +72,7 @@ const T = {
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
-  quizH:"Whose clip is it?", quizP:"A real Kick clip. Guess whose channel it's from.", next:"Next", saidH:"Who said it?", saidP:"Lines from the streams. Guess who said it.",
+  quizH:"Whose clip is it?", quizP:"A real Kick clip plays here. Guess whose channel it's from. Unmute it from the player.", next:"Next", saidH:"Who said it?", saidP:"Lines from the streams. Guess who said it.",
   aboutH:"Who is the Villa group?", aboutA:"The Villa group is five Saudi streamers on Kick: Osama Fayez, Khalid Al-Harbi, Turki Khalil, Osama Al-Etqi and Saad. People first knew them as the Apartment group (قروب الشقة), from the days they lived together in one apartment, where the streams and clips that spread under #قروب_الشقه began.", aboutB:"Their content is their days together: cooking segments, pranks, chat, everyday house drama, and group trips outside Riyadh like their tour of historic Jeddah and the trip to Al-Baha. Fans clip their moments from streams and Snapchat and share them on TikTok.", aboutC:"As the group grew they moved from the apartment to a villa in Riyadh, where each has his own room and stream, and the name Villa group started spreading with the new clips.", galH:"Inside the villa", storyH:"From the apartment to the villa", storyP:"When each one opened his Kick channel",
   s1h:"The start: the apartment", s1p:"They lived together in one apartment, where the shared streams people know them for began.",
   s2h:"The move", s2p:"The group and the streams grew, so they rented a villa in Riyadh big enough for everyone.",
@@ -260,13 +260,27 @@ $("vopts").addEventListener("click", async (e) => { const b = e.target.closest("
 
 /* ---------------- quizzes ---------------- */
 const Q = { n: 0, ok: 0, cur: null }, SQ = { n: 0, ok: 0, cur: null };
+let qhls = null;
+function playQuizClip(c) {
+  if (qhls) { qhls.destroy(); qhls = null; }
+  const box = $("qimg");
+  box.innerHTML = `<video playsinline muted autoplay loop controls preload="metadata" poster="${esc(c.thumb)}"></video>`;
+  const v = box.querySelector("video");
+  const fallback = () => { if (qhls) { qhls.destroy(); qhls = null; } box.innerHTML = `<img src="${esc(c.thumb)}" alt="" onerror="this.remove()">`; };
+  v.addEventListener("error", fallback);
+  if (/\.mp4/.test(c.url)) v.src = c.url;
+  else if (window.Hls && window.Hls.isSupported()) { qhls = new window.Hls({ maxBufferLength: 20 }); qhls.on(window.Hls.Events.ERROR, (e, x) => { if (x.fatal) fallback(); }); qhls.loadSource(c.url); qhls.attachMedia(v); }
+  else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = c.url;
+  else return fallback();
+  v.play && v.play().catch(() => {});
+}
 function newQuiz() {
   const okT = (x) => { const t2 = cleanTitle(x).replace(/[هـ\s.؟?!]+/g, ""); return t2.length >= 4 && !/^clip$/i.test(t2); };
   const pool = M.flatMap((m) => (S.clips[m.slug] || []).slice(0, 60).filter((c) => c.thumb && okT(c.title)).map((c) => ({ ...c, m })));
   if (!pool.length) { $("quiz").hidden = true; return; }
   $("quiz").hidden = false;
   Q.cur = pool[Math.floor(Math.random() * pool.length)]; Q.done = false;
-  $("qimg").innerHTML = `<img src="${esc(Q.cur.thumb)}" alt="" onerror="this.remove()">`;
+  playQuizClip(Q.cur);
   $("qt").textContent = "«" + cleanTitle(Q.cur.title) + "»";
   $("qopts").innerHTML = M.map((m) => `<button type="button" data-q="${m.id}"><img src="${logo(m)}" alt="">${esc(short(m))}</button>`).join("");
   $("qscore").textContent = Q.n ? t("score")(Q.ok, Q.n) : "";

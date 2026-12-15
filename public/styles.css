@@ -375,3 +375,4 @@ footer a{color:var(--sand);text-decoration:none}
 .cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .ccount{color:var(--mut);font-size:14px}
 .cmorew{display:flex;justify-content:center;margin-top:20px}
+.qbox .qimg video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
