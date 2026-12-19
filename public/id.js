@@ -33,8 +33,8 @@ const toast = (m) => { const el = $("toast"); if (!el) return; el.textContent = 
 const level = (pts) => { const l = Math.floor(Math.sqrt((pts || 0) / 40)) + 1, a = 40 * (l - 1) ** 2, b = 40 * l ** 2; return { l, p: Math.min(100, Math.round(((pts - a) / (b - a)) * 100)), next: b }; };
 const ago = (d) => new Date(d).toLocaleDateString(V.lang() === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { year: "numeric", month: "long" });
 
-let ME = null, ready = false;
-const ID = { me: () => ME, ready: () => ready, openJoin, refresh };
+let ME = null, ready = false, OFF = false, KICK = false;
+const ID = { me: () => ME, ready: () => ready, off: () => OFF, openJoin, refresh };
 V.id = ID;
 
 async function api(body) {
@@ -44,7 +44,7 @@ async function api(body) {
   return j;
 }
 async function refresh() {
-  try { const r = await fetch("/api/me", { credentials: "same-origin" }); const j = await r.json(); ME = j.me || null; } catch (e) { ME = null; }
+  try { const r = await fetch("/api/me", { credentials: "same-origin" }); const j = await r.json(); ME = j.me || null; OFF = !!j.off; KICK = !!j.kick; } catch (e) { ME = null; OFF = true; }
   ready = true; chip(); dispatchEvent(new Event("villa:me")); if (V.onPage()) page();
 }
 function setMe(me) { ME = me || null; chip(); dispatchEvent(new Event("villa:me")); if (V.onPage()) page(); }
@@ -52,6 +52,7 @@ const legacyPid = () => { try { return localStorage.getItem("villa_pid") || ""; 
 
 function chip() {
   const a = $("acct"); if (!a) return;
+  a.hidden = OFF;
   if (ME) { const m = bySlug(ME.fav); a.innerHTML = `${m ? `<img src="${V.logo(m)}" alt="">` : `<i class="lvl">${level(ME.total).l}</i>`}<span>${esc(ME.nick)}</span>`; a.classList.add("in"); }
   else { a.innerHTML = `<span>${esc(t("join"))}</span>`; a.classList.remove("in"); }
 }
@@ -66,8 +67,7 @@ function joinForm() {
     <span class="flabel">${esc(t("fav"))}</span>${favPicker(fav)}<input type="hidden" name="fav" value="${esc(fav)}">
     <p class="iderr" role="alert"></p>
     <button class="btn r big" type="submit">${esc(t("create"))}</button>
-    <div class="idor"><span>${esc(t("or"))}</span></div>
-    <a class="btn k big" href="/api/auth/kick">${esc(t("kick"))}</a>
+    ${KICK ? `<div class="idor"><span>${esc(t("or"))}</span></div><a class="btn k big" href="/api/auth/kick">${esc(t("kick"))}</a>` : ""}
     <details class="idrec"><summary>${esc(t("haveCode"))}</summary>
       <div class="idrecf"><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" dir="ltr" maxlength="24"><button class="btn g" type="button" data-idact="recover">${esc(t("restore"))}</button></div></details>
   </form>`;
@@ -152,7 +152,7 @@ function card(p, mine) {
         <label class="flabel">${esc(t("nick"))}<input name="nick" maxlength="20" value="${esc(p.nick)}"></label><small class="idmut">${esc(t("nickWait"))}</small>
         <span class="flabel">${esc(t("fav"))}</span>${favPicker(p.fav)}<input type="hidden" name="fav" value="${esc(p.fav || "")}">
         <p class="iderr" role="alert"></p><button class="btn r big" type="submit">${esc(t("save"))}</button>
-        ${p.kick ? "" : `<a class="btn k big" href="/api/auth/kick">${esc(t("kickLink"))}</a>`}
+        ${p.kick || !KICK ? "" : `<a class="btn k big" href="/api/auth/kick">${esc(t("kickLink"))}</a>`}
         <button class="btn g big" type="button" data-idact="logout">${esc(t("logout"))}</button>
       </form>` : `<div class="idacts"><a class="btn r" href="/#daily">${esc(t("play"))}</a></div>`}
     <p class="idtag">${esc(t("tagline"))}</p>

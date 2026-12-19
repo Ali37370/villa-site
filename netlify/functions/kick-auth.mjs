@@ -1,17 +1,17 @@
-// Sign in with Kick (OAuth 2.1 + PKCE). /api/auth/kick starts, /api/auth/kick/callback finishes.
+// Sign in with Kick (OAuth 2.1 + PKCE), using its own Kick app (KICK_LOGIN_CLIENT_ID / KICK_LOGIN_CLIENT_SECRET). /api/auth/kick starts, /api/auth/kick/callback finishes.
 // Links Kick to the current ALVILLA ID, or signs into the account that already has it, or makes a new one.
 import { createHash, randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 import { rpc, dbReady, sid, newToken, hashToken, newRecovery, hashRecovery, sidCookie, readCookie, cleanNick, limit } from "../lib/auth.mjs";
 
 const b64u = (b) => Buffer.from(b).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const KEY = () => createHash("sha256").update("villa-oauth:" + (process.env.KICK_CLIENT_SECRET || "")).digest();
+const KEY = () => createHash("sha256").update("villa-oauth:" + (process.env.KICK_LOGIN_CLIENT_SECRET || "")).digest();
 const sign = (v) => v + "." + b64u(createHmac("sha256", KEY()).update(v).digest());
 function unsign(t) { if (!t || !t.includes(".")) return null; const i = t.lastIndexOf("."), v = t.slice(0, i), m = t.slice(i + 1);
   const w = b64u(createHmac("sha256", KEY()).update(v).digest()); if (m.length !== w.length || !timingSafeEqual(Buffer.from(m), Buffer.from(w))) return null; return v; }
 const back = (req, q) => new Response(null, { status: 302, headers: { location: new URL("/me" + (q ? "?" + q : ""), req.url).toString(), "set-cookie": "villa_oauth=; Path=/api/auth; Max-Age=0; HttpOnly; Secure; SameSite=Lax" } });
 
 export default async (req, context) => {
-  const u = new URL(req.url), id = (process.env.KICK_CLIENT_ID || "").trim(), secret = (process.env.KICK_CLIENT_SECRET || "").trim();
+  const u = new URL(req.url), id = (process.env.KICK_LOGIN_CLIENT_ID || "").trim(), secret = (process.env.KICK_LOGIN_CLIENT_SECRET || "").trim();
   if (!id || !secret || !dbReady()) return back(req, "kick=off");
   const redirect = new URL("/api/auth/kick/callback", req.url).toString();
   if (!u.pathname.endsWith("/callback")) {

@@ -299,7 +299,7 @@ async function castVote(m) {
 }
 $("vopts").addEventListener("click", (e) => { const b = e.target.closest("[data-vote]"); if (!b || b.disabled) return;
   const id = window.VILLA && window.VILLA.id;
-  if (id && !id.me()) { id.openJoin(() => castVote(b.dataset.vote)); return; } // votes need an ALVILLA ID
+  if (id && !id.off() && !id.me()) { id.openJoin(() => castVote(b.dataset.vote)); return; } // votes need an ALVILLA ID
   castVote(b.dataset.vote); });
 
 /* ---------------- quizzes ---------------- */

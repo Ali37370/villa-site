@@ -62,9 +62,9 @@ export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
 
   if (!sameOrigin(req)) return json({ error: "origin" }, 403);
-  if (!dbReady()) return json({ error: "db_not_ready" }, 503);
-  const h = sidHash(req); if (!h) return json({ error: "no_session" }, 401);
   let b = {}; try { b = await req.json(); } catch {}
+  if (!dbReady()) return legacyPost(b, s, day, qs, req, context); // accounts unavailable: keep the phase-1 flow working
+  const h = sidHash(req); if (!h) return json({ error: "no_session" }, 401);
   if (b.day && b.day !== day) return json({ error: "new_day", day }, 409);
   const ans = Array.isArray(b.answers) ? b.answers : [];
   if (ans.length !== Q || !ans.every((a) => MEMBERS.includes(a))) return json({ error: "bad_answers" }, 400);
@@ -75,4 +75,27 @@ export default async (req, context) => {
   if (!r.error) await s.setJSON(ipk, n + 1);
   return json(r, r.error === "already" ? 409 : 200);
 };
+/* phase-1 flow (per-browser id in Blobs), used only while the account database is not reachable */
+async function legacyPost(b, s, day, qs, req, context) {
+  if (!PID.test(b.pid || "")) return json({ error: "bad_pid" }, 400);
+  if (b.day && b.day !== day) return json({ error: "new_day", day }, 409);
+  const ans = Array.isArray(b.answers) ? b.answers : [];
+  if (ans.length !== Q || !ans.every((a) => MEMBERS.includes(a))) return json({ error: "bad_answers" }, 400);
+  const k = `daily/${day}/${b.pid}`, prev = await s.get(k, { type: "json" });
+  if (prev) return json({ error: "already", played: prev, player: await s.get(`player/${b.pid}`, { type: "json" }) }, 409);
+  const ipk = `dailyip/${day}/${clientId(req, context)}`, n = (await s.get(ipk, { type: "json" })) || 0;
+  if (n >= 3) return json({ error: "limit" }, 429);
+  await s.setJSON(ipk, n + 1);
+  const right = qs.map((q) => q.m), correct = ans.filter((a, i) => a === right[i]).length;
+  const pl = (await s.get(`player/${b.pid}`, { type: "json" })) || { total: 0, streak: 0, best: 0, days: 0, lastDay: null };
+  pl.streak = pl.lastDay === yesterday() ? pl.streak + 1 : 1;
+  pl.lastDay = day; pl.days += 1;
+  const bonus = Math.min(pl.streak - 1, 7) * 2;
+  const points = correct * 10 + (correct === Q ? 10 : 0) + (correct ? bonus : 0);
+  pl.total += points; pl.best = Math.max(pl.best, correct);
+  const played = { day, answers: ans, right, correct, points, bonus, at: Date.now() };
+  await s.setJSON(k, played);
+  await s.setJSON(`player/${b.pid}`, pl);
+  return json({ played, player: pl, legacy: true });
+}
 export const config = { path: "/api/daily" };

@@ -65,7 +65,7 @@ function render() {
   if (G.st === "intro") {
     const me = V.id && V.id.me();
     box.innerHTML = `<div class="dintro"><span class="dday ltr">${esc(G.data.day)}</span><h3>${esc(t("whose"))}</h3><p>${esc(t("intro"))}</p>${statRow(me || G.player)}
-      ${me || !V.id ? `<button class="btn r big" type="button" data-d="start">${esc(t("start"))}</button>` : `<p class="dneed">${esc(t("needId"))}</p><button class="btn r big" type="button" data-d="join">${esc(t("joinStart"))}</button>`}</div>`; return; }
+      ${me || !V.id || V.id.off() ? `<button class="btn r big" type="button" data-d="start">${esc(t("start"))}</button>` : `<p class="dneed">${esc(t("needId"))}</p><button class="btn r big" type="button" data-d="join">${esc(t("joinStart"))}</button>`}</div>`; return; }
   if (G.st === "q") {
     const q = G.data.qs[G.i], picked = G.ans[G.i];
     box.innerHTML = `<div class="dq">${dots(G.i)}<div class="dqh"><span>${esc(t("q")(G.i + 1))}</span><b>«${esc(q.title)}»</b></div>
@@ -82,7 +82,7 @@ function render() {
       <ol class="drev">${qs.map((q, i) => { const ok = p.answers[i] === p.right[i], r = bySlug(p.right[i]), y = bySlug(p.answers[i]);
         return `<li class="${ok ? "ok" : "no"}"><img class="th" src="${esc(q.thumb)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(q.title)}</b><small>${esc(t("right"))}: ${esc(r ? V.short(r) : "")}${ok ? "" : ` · ${esc(t("yours"))}: ${esc(y ? V.short(y) : "")}`}</small></span><i>${ok ? "✓" : "✗"}</i></li>`; }).join("")}</ol>
       <p class="dback">${esc(t("back"))} <b class="ltr">${untilMidnight()}</b></p>
-      ${G.legacy && V.id && !V.id.me() ? `<p class="dneed">${esc(t("keep"))}</p><button class="btn r" type="button" data-d="keep">${esc(t("keepBtn"))}</button>` : ""}
+      ${G.legacy && V.id && !V.id.me() && !V.id.off() ? `<p class="dneed">${esc(t("keep"))}</p><button class="btn r" type="button" data-d="keep">${esc(t("keepBtn"))}</button>` : ""}
       <a class="btn g" href="#fan" data-d="card">${esc(t("makeCard"))}</a></div>`; }
 }
 
@@ -98,9 +98,9 @@ document.addEventListener("click", async (e) => {
     if (G.i < 4) { G.i++; render(); return; }
     G.st = "send"; render();
     try {
-      const r = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: G.ans }), credentials: "same-origin" });
+      const r = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: G.ans, pid }), credentials: "same-origin" });
       const j = await r.json();
-      if (j.played) { G.played = j.played; G.player = j.me; G.legacy = false; G.st = "result"; if (V.id) V.id.refresh(); }
+      if (j.played) { G.played = j.played; G.player = j.me || j.player; G.legacy = !!j.legacy; G.st = "result"; if (V.id && !j.legacy) V.id.refresh(); }
       else if (j.error === "no_session" && V.id) { const keep = G.ans.slice(); V.id.openJoin(async () => { G.ans = keep; G.st = "send"; render(); const r2 = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: keep }), credentials: "same-origin" }); const j2 = await r2.json(); if (j2.played) { G.played = j2.played; G.player = j2.me; G.st = "result"; V.id.refresh(); } else { G.st = "err"; G.err = t("err"); } render(); fan(); }); G.st = "q"; G.i = 4; render(); return; }
       else if (j.error === "new_day") { G.st = "load"; render(); return load(); }
       else { G.st = "err"; G.err = j.error === "limit" ? t("limit") : t("err"); }

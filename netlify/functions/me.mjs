@@ -15,11 +15,12 @@ async function claim(token, pid) {
 }
 
 export default async (req, context) => {
-  if (!dbReady()) return noDb();
+  const kick = !!(process.env.KICK_LOGIN_CLIENT_ID && process.env.KICK_LOGIN_CLIENT_SECRET);
+  if (!dbReady()) return req.method === "GET" ? json({ me: null, off: true }) : noDb();
   const h = sidHash(req);
   if (req.method === "GET") {
-    const me = h ? await rpc("villa_me", { p_token_hash: h }) : null;
-    return json({ me }, 200, !me && h ? { "set-cookie": clearSid() } : {});
+    let me = null; try { me = h ? await rpc("villa_me", { p_token_hash: h }) : null; } catch { return json({ me: null, off: true }); }
+    return json({ me, kick }, 200, !me && h ? { "set-cookie": clearSid() } : {});
   }
   if (req.method !== "POST") return json({ error: "method" }, 405);
   if (!sameOrigin(req)) return json({ error: "origin" }, 403);
