@@ -1,6 +1,7 @@
 // تحدي الفلة اليومي: five "whose clip is this?" questions per day (Riyadh time), the same for everyone.
 // The answers stay on the server; each player id can submit once a day, and one device/network at most 3 times.
 import { MEMBERS, clientId, json, store } from "../lib/common.mjs";
+import { rpc, dbReady, sidHash, sameOrigin } from "../lib/auth.mjs";
 
 const Q = 5;
 const dayOf = (ms) => new Date(ms + 3 * 3600e3).toISOString().slice(0, 10);
@@ -44,40 +45,34 @@ export default async (req, context) => {
   if (qs.length < Q) return json({ error: "no_clips" }, 503);
 
   if (req.method === "GET") {
-    const pid = u.searchParams.get("pid") || "";
-    const out = { day, qs: pub(qs), played: null, player: null };
-    if (PID.test(pid)) {
+    const pid = u.searchParams.get("pid") || "", h = sidHash(req);
+    const out = { day, qs: pub(qs), played: null, player: null, me: null };
+    if (h && dbReady()) {
+      const r = await rpc("villa_daily_get", { p_token_hash: h, p_day: day }).catch(() => null);
+      if (r) { out.me = r.me; out.played = r.played; }
+    }
+    // phase-1 players who have not made an ALVILLA ID yet still see today's result
+    if (!out.played && PID.test(pid)) {
       out.played = await s.get(`daily/${day}/${pid}`, { type: "json" });
       out.player = await s.get(`player/${pid}`, { type: "json" });
+      if (out.played) out.legacy = true;
     }
     return json(out);
   }
   if (req.method !== "POST") return json({ error: "method" }, 405);
 
+  if (!sameOrigin(req)) return json({ error: "origin" }, 403);
+  if (!dbReady()) return json({ error: "db_not_ready" }, 503);
+  const h = sidHash(req); if (!h) return json({ error: "no_session" }, 401);
   let b = {}; try { b = await req.json(); } catch {}
-  if (!PID.test(b.pid || "")) return json({ error: "bad_pid" }, 400);
   if (b.day && b.day !== day) return json({ error: "new_day", day }, 409);
   const ans = Array.isArray(b.answers) ? b.answers : [];
   if (ans.length !== Q || !ans.every((a) => MEMBERS.includes(a))) return json({ error: "bad_answers" }, 400);
-
-  const k = `daily/${day}/${b.pid}`, prev = await s.get(k, { type: "json" });
-  if (prev) return json({ error: "already", played: prev, player: await s.get(`player/${b.pid}`, { type: "json" }) }, 409);
   const ipk = `dailyip/${day}/${clientId(req, context)}`, n = (await s.get(ipk, { type: "json" })) || 0;
-  if (n >= 3) return json({ error: "limit" }, 429);
-  await s.setJSON(ipk, n + 1);
-
-  const right = qs.map((q) => q.m), correct = ans.filter((a, i) => a === right[i]).length;
-  const pl = (await s.get(`player/${b.pid}`, { type: "json" })) || { total: 0, streak: 0, best: 0, days: 0, lastDay: null };
-  pl.streak = pl.lastDay === yesterday() ? pl.streak + 1 : 1;
-  pl.lastDay = day; pl.days += 1;
-  const bonus = Math.min(pl.streak - 1, 7) * 2;
-  const points = correct * 10 + (correct === Q ? 10 : 0) + (correct ? bonus : 0);
-  pl.total += points; pl.best = Math.max(pl.best, correct);
-  const nick = cleanNick(b.nick); if (nick) pl.nick = nick;
-  if (MEMBERS.includes(b.fav)) pl.fav = b.fav;
-  const played = { day, answers: ans, right, correct, points, bonus, at: Date.now() };
-  await s.setJSON(k, played);
-  await s.setJSON(`player/${b.pid}`, pl);
-  return json({ played, player: pl });
+  if (n >= 4) return json({ error: "limit" }, 429);
+  const r = await rpc("villa_daily", { p_token_hash: h, p_day: day, p_answers: ans, p_right: qs.map((q) => q.m) });
+  if (r.error === "no_session") return json(r, 401);
+  if (!r.error) await s.setJSON(ipk, n + 1);
+  return json(r, r.error === "already" ? 409 : 200);
 };
 export const config = { path: "/api/daily" };

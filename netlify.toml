@@ -19,3 +19,13 @@
   from = "/admin"
   to = "/admin.html"
   status = 200
+
+[[redirects]]
+  from = "/me"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fan/*"
+  to = "/index.html"
+  status = 200

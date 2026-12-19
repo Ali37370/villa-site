@@ -626,3 +626,64 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .lite .nav,.lite .bnav{backdrop-filter:none;background:#0c0b10}
 .lite .mtrack{animation-duration:70s}
 .lite .lsplayer,.lite .lrow.on{box-shadow:none}
+
+/* ===== ALVILLA ID ===== */
+.acct{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--sand),#c98f2e);color:#1a1206;flex:none;max-width:160px}
+.acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct.in{background:var(--bg2);color:var(--ink);border:1px solid rgba(230,182,94,.45);padding-inline-start:4px}
+.acct img{width:32px;height:32px;border-radius:50%;border:2px solid var(--sand)}
+.acct .lvl{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--sand);color:#1a1206}
+@media(max-width:860px){.acct{max-width:120px;min-height:36px;font-size:13px}}
+.idmodal .mbox{position:relative;width:min(480px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:26px;background:linear-gradient(180deg,#1a1620,#100e15);border:1px solid rgba(230,182,94,.35);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.idmodal img{max-height:none;background:none;border-radius:12px;object-fit:cover;aspect-ratio:1}
+.mx{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer;font-size:16px}
+.idjoin h3{font-size:30px;padding-inline-end:40px}
+.idjoin>p{color:var(--mut);margin:8px 0 0;font-size:14px}
+.iderr{color:#ff6b72;min-height:1.2em;margin:10px 0 0;font-size:14px}
+.idor{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--mut);font-size:13px}
+.idor::before,.idor::after{content:"";flex:1;height:1px;background:var(--line)}
+.idjoin .btn.k.big{margin-top:12px}
+.idrec{margin-top:16px;font-size:14px;color:var(--mut)}
+.idrec summary{cursor:pointer}
+.idrecf{display:flex;gap:8px;margin-top:10px}
+.idrecf input{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);padding:0 12px;font:600 15px "Inter",monospace;letter-spacing:1px}
+.idrecbox code{display:block;margin:16px 0;padding:18px;border-radius:16px;background:#08070b;border:1px dashed var(--sand);font:400 30px/1 "Bebas Neue",monospace;letter-spacing:3px;text-align:center;color:var(--sand)}
+.idrecbox h3{font-size:28px}.idrecbox p{color:var(--mut)}
+.dneed{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(230,182,94,.08);border:1px solid rgba(230,182,94,.3);color:var(--ink)!important;font-size:14px}
+#idpage{min-height:70vh;padding:24px 0 60px}
+.idwrap{max-width:760px}
+.idcard{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#17141d,#0f0d14);border:1px solid #2c2633;padding:0 clamp(16px,3vw,28px) 24px}
+.idban{height:190px;margin:0 calc(-1 * clamp(16px,3vw,28px));background:radial-gradient(ellipse at 50% 0%,rgba(227,38,47,.35),transparent 70%),#15121b center 20%/cover}
+.idhead{display:flex;gap:16px;align-items:flex-end;margin-top:-56px;position:relative}
+.idav{position:relative;width:108px;height:108px;flex:none;border-radius:50%;border:4px solid #0f0d14;box-shadow:0 0 0 2px var(--sand),0 20px 40px rgba(0,0,0,.5);background:#0c0b10;display:grid;place-items:center}
+.idav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.idav>b{font:400 50px Lalezar,sans-serif;color:var(--sand)}
+.idlv{position:absolute;bottom:-4px;inset-inline-end:-4px;min-width:36px;height:36px;padding:0 8px;border-radius:99px;display:grid;place-items:center;font:400 22px/1 "Bebas Neue",sans-serif;background:linear-gradient(135deg,#ffe3a6,var(--sand));color:#1a1206;border:3px solid #0f0d14}
+.idname h1{font-size:clamp(30px,5vw,42px);line-height:1.05}
+.idname>span{color:var(--mut);font-size:14px}
+.idtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.idtags span{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.idtags .k{border-color:rgba(83,252,24,.4);color:var(--kick)}
+.idxp{margin-top:18px;display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.idxpbar{height:10px;border-radius:99px;background:#221e2a;overflow:hidden}
+.idxpbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--red),var(--sand));box-shadow:0 0 12px rgba(230,182,94,.5)}
+.idxp b{color:var(--sand)}
+.idstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.idstats div{padding:14px;border-radius:18px;background:var(--bg3);border:1px solid var(--line)}
+.idstats .big{grid-column:span 2;background:linear-gradient(160deg,#211b28,#14111a);border-color:rgba(230,182,94,.3)}
+.idstats b{display:block;font:400 30px/1 "Bebas Neue",sans-serif;color:var(--ink)}
+.idstats .big b{font-size:46px;background:linear-gradient(180deg,#ffe3a6,var(--sand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.idstats span{font-size:12px;color:var(--mut)}
+.idcard h2{font-size:24px;margin:22px 0 10px}
+.idrecent{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.idrecent li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg3);font-size:13px;color:var(--mut)}
+.idrecent i{height:6px;border-radius:3px;background:#2a2533;position:relative;overflow:hidden}
+.idrecent i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--sand);border-radius:inherit}
+[dir=rtl] .idrecent i::after{inset:0 0 0 auto}
+.idrecent b{color:var(--ink)}.idrecent small{color:var(--sand);font-weight:700}
+.idmut{color:var(--mut);font-size:14px}
+.idacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.idacts .btn{flex:1 1 160px}
+.idedit{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.idedit .btn.big{margin-top:10px}
+.idtag{margin:22px 0 0;text-align:center;font-family:Lalezar,sans-serif;font-size:20px;color:var(--sand);opacity:.85}
+@media(max-width:600px){.idstats{grid-template-columns:repeat(2,minmax(0,1fr))}.idban{height:150px}.idav{width:88px;height:88px}.idhead{margin-top:-46px}}

@@ -7,7 +7,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const toast = (m) => { const e = $("toast"); e.textContent = m; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2400); };
 const blank = () => ({ members: Object.fromEntries(MEM.map(([s]) => [s, { bio_ar: "", bio_en: "", photo: "", clips: [] }])), schedule: [], gallery: [], sponsors: [], products: [], quotes: [], announce: { ar: "", en: "", link: "" }, contact: "", vote: true });
 let D = blank(), dirty = false, tab = "members";
-const TABS = [["members","الأعضاء"],["schedule","الجدول"],["gallery","المعرض"],["quotes","مين قالها"],["partners","الرعاة والمتجر"],["general","الإعلان والتصويت"]];
+const TABS = [["members","الأعضاء"],["schedule","الجدول"],["gallery","المعرض"],["quotes","مين قالها"],["partners","الرعاة والمتجر"],["general","الإعلان والتصويت"],["fans","الجمهور"]];
 
 function mark() { dirty = true; $("status").textContent = "فيه تعديلات ما انحفظت"; }
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
@@ -81,6 +81,7 @@ const P = {
 function render() {
   $("atabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" aria-pressed="${k === tab}" data-tab="${k}">${l}</button>`).join("");
   $("pane").innerHTML = P[tab]();
+  if (tab === "fans") loadFans();
 }
 $("atabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; render(); } });
 
@@ -128,4 +129,32 @@ $("save").onclick = async () => {
   b.disabled = false;
 };
 boot();
+
+/* ---------- fans (ALVILLA ID) ---------- */
+P.fans = () => `<div class="card"><h2>حسابات الجمهور</h2><p class="hint">ابحث بالاسم أو المعرّف أو اسم كيك. الإيقاف يطلّع الشخص من حسابه ويخفيه من الترتيب. كل عملية تنحفظ في السجل.</p>
+  <div class="row"><input id="fq" placeholder="ابحث…" autocomplete="off"><button class="btn" type="button" id="fgo">بحث</button><button class="btn g" type="button" id="faud">السجل</button></div>
+  <div id="flist" class="flist">…</div></div>`;
+async function loadFans(q) {
+  const box = $("flist"); if (!box) return;
+  try { const r = await fetch("/api/admin/users?q=" + encodeURIComponent(q || ""), { credentials: "same-origin" }); const j = await r.json();
+    if (j.error) { box.textContent = j.error === "db_not_ready" ? "قاعدة البيانات ما انربطت للحين." : "ما قدرنا نجيب الحسابات."; return; }
+    box.innerHTML = j.users.length ? `<table class="ftable"><tr><th>الاسم</th><th>المعرّف</th><th>نقاط</th><th>سلسلة</th><th>أيام</th><th></th></tr>${j.users.map((u) => `<tr class="${u.banned ? "ban" : ""}"><td>${esc(u.nick)}${u.kick_name ? ` <small>(كيك: ${esc(u.kick_name)})</small>` : ""}</td><td dir="ltr"><a href="/fan/${esc(u.handle)}" target="_blank">${esc(u.handle)}</a></td><td>${u.total}</td><td>${u.streak}</td><td>${u.days}</td>
+      <td><button class="btn g" type="button" data-fan="${u.banned ? "unban" : "ban"}" data-h="${esc(u.handle)}">${u.banned ? "رجّعه" : "أوقفه"}</button> <button class="btn g" type="button" data-fan="points" data-h="${esc(u.handle)}">نقاط ±</button></td></tr>`).join("")}</table>` : "ما فيه حسابات.";
+  } catch (e) { box.textContent = "ما قدرنا نجيب الحسابات."; }
+}
+async function loadAudit() {
+  const box = $("flist"); const r = await fetch("/api/admin/users?audit=1", { credentials: "same-origin" }); const j = await r.json();
+  box.innerHTML = (j.audit || []).length ? `<table class="ftable"><tr><th>الوقت</th><th>العملية</th><th>الحساب</th><th>تفاصيل</th></tr>${j.audit.map((a) => `<tr><td dir="ltr">${esc(new Date(a.at).toLocaleString("en-GB"))}</td><td>${esc(a.action)}</td><td dir="ltr">${esc(a.target || "")}</td><td>${esc(a.data ? JSON.stringify(a.data) : "")}</td></tr>`).join("")}</table>` : "السجل فاضي.";
+}
+$("pane").addEventListener("click", async (e) => {
+  if (e.target.id === "fgo") return loadFans($("fq").value);
+  if (e.target.id === "faud") return loadAudit();
+  const b = e.target.closest("[data-fan]"); if (!b) return;
+  const body = { action: b.dataset.fan, handle: b.dataset.h };
+  if (body.action === "points") { const n = prompt("كم نقطة؟ (بالسالب للخصم)"); if (!n) return; body.points = +n; body.note = prompt("السبب؟") || ""; }
+  else if (!confirm(body.action === "ban" ? "توقف هذا الحساب؟" : "ترجّع هذا الحساب؟")) return;
+  const r = await fetch("/api/admin/users", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" });
+  const j = await r.json(); toast(j.ok ? "تم ✓" : "ما زبط: " + (j.error || "")); loadFans($("fq") && $("fq").value);
+});
+$("pane").addEventListener("keydown", (e) => { if (e.target.id === "fq" && e.key === "Enter") loadFans(e.target.value); });
 }

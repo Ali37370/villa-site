@@ -11,14 +11,16 @@ const L = {
     err: "التحدي ما اشتغل الحين، جرب بعد شوي.", limit: "وصلت الحد اليومي من هذا الجهاز.", intro: "نشغّل لك 5 كليبات حقيقية من بثوثهم، وانت خمّن كل كليب من قناة مين. كل جواب صح بـ10 نقاط، والـ5 من 5 لها 10 زيادة، وكل يوم تلعب ورا بعض يزيد نقاطك.",
     nickL: "اسمك المستعار", nickP: "مثلاً: أبو فهد", favL: "عضوك المفضل", gen: "اطلع بطاقتي", dl: "حمّل البطاقة", share: "شاركها",
     fanH: "أنا من جمهور الفلة", fanP: "اختار عضوك المفضل واكتب اسمك، وتطلع لك بطاقة تنزلها بالستوري.", fav: "عضوي المفضل", member: "من جمهور الفلة",
-    st1: "يوم ورا يوم", st2: "نقطة بالتحدي", h: "س", mn: "د" },
+    st1: "يوم ورا يوم", st2: "نقطة بالتحدي", h: "س", mn: "د",
+    needId: "عشان تنحسب نقاطك وتدخل الترتيب، سوّ حسابك في الفلة (ALVILLA ID). ياخذ ثواني، بدون إيميل.", joinStart: "سوّ حسابي وابدأ", keep: "سوّ حسابك عشان تنحفظ نقاط اليوم باسمك", keepBtn: "احفظ نقاطي" },
   en: { start: "Start today's challenge", q: (i) => `Question ${i} of 5`, whose: "Whose channel is this clip from?", next: "Next", finish: "See my score",
     sending: "Scoring…", res: (c) => `You got ${c} of 5`, pts: "points", streak: "day streak", total: "Your total points", bonus: "streak bonus included",
     back: "Next challenge in", done: "You played today ✓", yours: "You picked", right: "Answer", makeCard: "Make your card",
     err: "The challenge isn't available right now, try again soon.", limit: "Daily limit reached on this device.", intro: "We play 5 real clips from their streams and you guess whose channel each one is from. Each right answer is 10 points, 5 of 5 gets 10 more, and playing days in a row adds a bonus.",
     nickL: "Your nickname", nickP: "e.g. Abu Fahad", favL: "Your favourite member", gen: "Make my card", dl: "Download card", share: "Share",
     fanH: "I'm Villa fam", fanP: "Pick your favourite member and your name to get a card for your story.", fav: "My favourite", member: "Villa fam",
-    st1: "day streak", st2: "challenge points", h: "h", mn: "m" },
+    st1: "day streak", st2: "challenge points", h: "h", mn: "m",
+    needId: "To count your points and join the rankings, make your Villa account (ALVILLA ID). Takes seconds, no email.", joinStart: "Create account & start", keep: "Make an account to keep today's points", keepBtn: "Keep my points" },
 };
 const t = (k) => L[V.lang()][k];
 const bySlug = (s) => V.M.find((m) => m.slug === s);
@@ -32,7 +34,7 @@ const getFav = () => { try { return localStorage.getItem("villa_fav") || ""; } c
 async function load() {
   try {
     const r = await fetch("/api/daily?pid=" + pid); if (!r.ok) throw 0;
-    const d = await r.json(); G.data = d; G.player = d.player;
+    const d = await r.json(); G.data = d; G.player = d.me || d.player; G.legacy = !!d.legacy;
     if (d.played) { G.played = d.played; G.st = "result"; } else G.st = "intro";
   } catch (e) { G.st = "err"; G.err = t("err"); }
   render(); fan();
@@ -61,7 +63,9 @@ function render() {
   if (G.st === "load") { box.innerHTML = `<div class="dload"><i></i><i></i><i></i></div>`; return; }
   if (G.st === "err") { box.innerHTML = `<p class="dmsg">${esc(G.err)}</p>`; return; }
   if (G.st === "intro") {
-    box.innerHTML = `<div class="dintro"><span class="dday ltr">${esc(G.data.day)}</span><h3>${esc(t("whose"))}</h3><p>${esc(t("intro"))}</p>${statRow(G.player)}<button class="btn r big" type="button" data-d="start">${esc(t("start"))}</button></div>`; return; }
+    const me = V.id && V.id.me();
+    box.innerHTML = `<div class="dintro"><span class="dday ltr">${esc(G.data.day)}</span><h3>${esc(t("whose"))}</h3><p>${esc(t("intro"))}</p>${statRow(me || G.player)}
+      ${me || !V.id ? `<button class="btn r big" type="button" data-d="start">${esc(t("start"))}</button>` : `<p class="dneed">${esc(t("needId"))}</p><button class="btn r big" type="button" data-d="join">${esc(t("joinStart"))}</button>`}</div>`; return; }
   if (G.st === "q") {
     const q = G.data.qs[G.i], picked = G.ans[G.i];
     box.innerHTML = `<div class="dq">${dots(G.i)}<div class="dqh"><span>${esc(t("q")(G.i + 1))}</span><b>«${esc(q.title)}»</b></div>
@@ -78,6 +82,7 @@ function render() {
       <ol class="drev">${qs.map((q, i) => { const ok = p.answers[i] === p.right[i], r = bySlug(p.right[i]), y = bySlug(p.answers[i]);
         return `<li class="${ok ? "ok" : "no"}"><img class="th" src="${esc(q.thumb)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(q.title)}</b><small>${esc(t("right"))}: ${esc(r ? V.short(r) : "")}${ok ? "" : ` · ${esc(t("yours"))}: ${esc(y ? V.short(y) : "")}`}</small></span><i>${ok ? "✓" : "✗"}</i></li>`; }).join("")}</ol>
       <p class="dback">${esc(t("back"))} <b class="ltr">${untilMidnight()}</b></p>
+      ${G.legacy && V.id && !V.id.me() ? `<p class="dneed">${esc(t("keep"))}</p><button class="btn r" type="button" data-d="keep">${esc(t("keepBtn"))}</button>` : ""}
       <a class="btn g" href="#fan" data-d="card">${esc(t("makeCard"))}</a></div>`; }
 }
 
@@ -85,15 +90,18 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-d],[data-pick]"); if (!b || !$("dly").contains(b)) return;
   if (b.dataset.pick) { G.ans[G.i] = b.dataset.pick; $("dly").querySelectorAll("[data-pick]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("dly").querySelector('[data-d="next"]').disabled = false; return; }
   const d = b.dataset.d;
+  if (d === "join") { V.id.openJoin(async () => { await load(); if (G.st === "intro") { G.st = "q"; G.i = 0; G.ans = []; render(); } }); return; }
+  if (d === "keep") { V.id.openJoin(() => load()); return; }
   if (d === "start") { G.st = "q"; G.i = 0; G.ans = []; render(); $("daily").scrollIntoView({ block: "start" }); }
   else if (d === "next") {
     if (!G.ans[G.i]) return;
     if (G.i < 4) { G.i++; render(); return; }
     G.st = "send"; render();
     try {
-      const r = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pid, day: G.data.day, answers: G.ans, nick: getNick(), fav: getFav() }) });
+      const r = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: G.ans }), credentials: "same-origin" });
       const j = await r.json();
-      if (j.played) { G.played = j.played; G.player = j.player; G.st = "result"; }
+      if (j.played) { G.played = j.played; G.player = j.me; G.legacy = false; G.st = "result"; if (V.id) V.id.refresh(); }
+      else if (j.error === "no_session" && V.id) { const keep = G.ans.slice(); V.id.openJoin(async () => { G.ans = keep; G.st = "send"; render(); const r2 = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: keep }), credentials: "same-origin" }); const j2 = await r2.json(); if (j2.played) { G.played = j2.played; G.player = j2.me; G.st = "result"; V.id.refresh(); } else { G.st = "err"; G.err = t("err"); } render(); fan(); }); G.st = "q"; G.i = 4; render(); return; }
       else if (j.error === "new_day") { G.st = "load"; render(); return load(); }
       else { G.st = "err"; G.err = j.error === "limit" ? t("limit") : t("err"); }
     } catch (x) { G.st = "err"; G.err = t("err"); }
@@ -149,7 +157,7 @@ async function makeCard() {
     x.fillStyle = "#f4efe6"; x.font = "700 46px 'IBM Plex Sans Arabic'"; if (nick) x.fillText(nick, W / 2, 1110);
     x.fillStyle = "#a7a0b0"; x.font = "600 30px 'IBM Plex Sans Arabic'";
     x.fillText(`${t("fav")}: ${V.nm(m)}`, W / 2, nick ? 1165 : 1110);
-    const p = G.player;
+    const p = (V.id && V.id.me()) || G.player;
     if (p && p.total) { x.fillStyle = "#e6b65e"; x.font = "700 28px 'IBM Plex Sans Arabic'"; x.fillText(`🔥 ${p.streak} ${t("st1")}  ·  ⭐ ${p.total} ${t("st2")}`, W / 2, nick ? 1218 : 1165); }
     x.direction = "ltr"; x.fillStyle = "rgba(244,239,230,.55)"; x.font = "400 34px 'Bebas Neue'"; x.fillText("GROUP-ALVILLA.NETLIFY.APP", W / 2, H - 58);
     F.blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
@@ -166,5 +174,6 @@ function showCard() {
 async function shareCard() { try { await navigator.share({ files: [new File([F.blob], "villa-card.png", { type: "image/png" })], title: t("fanH"), text: "group-alvilla.netlify.app" }); } catch (e) {} }
 
 addEventListener("villa:lang", () => { render(); fan(); });
+addEventListener("villa:me", () => { if (G.st === "intro") render(); });
 render(); fan(); load();
 }

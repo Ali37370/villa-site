@@ -291,11 +291,16 @@ function renderVote() {
     return `<button class="vopt${mine === m.slug ? " mine" : ""}" type="button" data-vote="${m.slug}" ${mine || !v ? "disabled" : ""}><span class="fillv" style="width:${mine ? pct : 0}%"></span><img src="${logo(m)}" alt=""><span>${esc(short(m))}</span>${mine ? `<em>${pct}% · ${c} ${t("votes")}</em>` : ""}</button>`; }).join("");
   $("vnote").textContent = !v ? t("voteOff") : mine ? t("voted") + short(M.find((m) => m.slug === mine)) : "";
 }
-$("vopts").addEventListener("click", async (e) => { const b = e.target.closest("[data-vote]"); if (!b || b.disabled) return;
+async function castVote(m) {
   document.querySelectorAll(".vopt").forEach((x) => (x.disabled = true));
-  try { S.vote = await getJSON("/api/vote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ m: b.dataset.vote }) }); toast(t("voteDone")); }
+  try { S.vote = await getJSON("/api/vote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ m }) }); toast(t("voteDone")); }
   catch (err) { toast(t("voteErr")); }
-  renderVote(); });
+  renderVote();
+}
+$("vopts").addEventListener("click", (e) => { const b = e.target.closest("[data-vote]"); if (!b || b.disabled) return;
+  const id = window.VILLA && window.VILLA.id;
+  if (id && !id.me()) { id.openJoin(() => castVote(b.dataset.vote)); return; } // votes need an ALVILLA ID
+  castVote(b.dataset.vote); });
 
 /* ---------------- quizzes ---------------- */
 const Q = { n: 0, ok: 0, cur: null }, SQ = { n: 0, ok: 0, cur: null };
@@ -398,7 +403,10 @@ document.addEventListener("click", (e) => { const w = e.target.closest("[data-ro
 document.addEventListener("keydown", (e) => { const w = e.target.closest && e.target.closest("[data-room]"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = w.dataset.room; } });
 $("rnd").onclick = () => { location.hash = M[Math.floor(Math.random() * M.length)].id; };
 let inRoom = false;
+const onPage = () => /^\/(me|fan\/)/.test(location.pathname);
 function route() {
+  // /me and /fan/<handle> are ALVILLA ID pages (id.js); any #section link from there goes back to the home page
+  if (onPage()) { if (location.hash && location.hash.length > 1) { location.replace("/" + location.hash); return; } $("home").hidden = true; $("room").hidden = true; return; }
   const i = M.findIndex((m) => "#" + m.id === location.hash);
   if (i >= 0) { loadFullClips(); renderRoom(i); $("home").hidden = true; $("room").hidden = false; if (!inRoom) scrollTo(0, 0); inRoom = true; }
   else { const was = inRoom; inRoom = false; $("room").hidden = true; $("home").hidden = false; document.title = t("brand");
@@ -432,7 +440,7 @@ async function loadAll() {
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { S.raceSeen = true; fillBars(); io.disconnect(); } }, { threshold: .3 }); io.observe($("race")); }
 else { S.raceSeen = true; }
 
-window.VILLA = { M, loadFullClips, t, logo, short, nm, esc, fmt, photo, playClip, isLive, total, S, lang: () => S.lang };
+window.VILLA = { onPage, M, loadFullClips, t, logo, short, nm, esc, fmt, photo, playClip, isLive, total, S, lang: () => S.lang };
 applyLang(); route();
 loadAll(); loadLive();
 setInterval(loadLive, 60000);
