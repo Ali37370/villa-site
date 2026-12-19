@@ -1,9 +1,10 @@
 """Fetch every public clip for each villa member from Kick and write public/clips/seed.json."""
-import json, time, urllib.parse, urllib.request
+import json, os, time, urllib.parse, urllib.request
 
 MEMBERS = ["osamah", "iikhd7", "turkikhalil", "osama3tq", "itssaad1"]
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 OUT = "public/clips/seed.json"
+TOP = "public/clips/top.json"
 
 
 def get(url, slug):
@@ -58,8 +59,27 @@ for m in MEMBERS:
         print(m, "failed", e)
         out["members"][m] = old["members"].get(m, [])
 
+def write_top(full):
+    """Small file the home page loads first: each member's most watched and newest clips, plus totals."""
+    top = {"t": full.get("t"), "members": {}, "meta": {"counts": {}, "views": {}}}
+    for m, cl in full["members"].items():
+        byv = sorted(cl, key=lambda c: c.get("views", 0), reverse=True)[:60]
+        new = sorted(cl, key=lambda c: c.get("at", ""), reverse=True)[:20]
+        ids, pick = set(), []
+        for c in byv + new:
+            if c["id"] not in ids:
+                ids.add(c["id"]); pick.append(c)
+        top["members"][m] = pick
+        top["meta"]["counts"][m] = len(cl)
+        top["meta"]["views"][m] = sum(c.get("views", 0) for c in cl)
+    json.dump(top, open(TOP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if all(out["members"][m] == old["members"].get(m) for m in MEMBERS):
     print("no change")
+    if not os.path.exists(TOP):
+        write_top(old)
 else:
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    write_top(out)
     print("written")

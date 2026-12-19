@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قروب الفلة</title>
-<meta name="description" content="قروب الفلة: أسامة فايز، خالد، تركي خليل، وأسامة العتقي. مين لايف الحين، أقوى الكليبات، جدول البثوث، وتصويت نجم الأسبوع.">
+<meta name="description" content="قروب الفلة: أسامة فايز، خالد، تركي خليل، أسامة العتقي وسعد. مين لايف الحين، أقوى الكليبات، تحدي الفلة اليومي، وألعاب مع الفلة.">
 <meta property="og:title" content="قروب الفلة">
 <meta property="og:description" content="خمسة ستريمرز، فلة وحدة. مين لايف الحين؟">
 <meta property="og:image" content="/img/og.jpg">
@@ -27,7 +27,7 @@
 <div class="announce" id="announce" hidden></div>
 
 <div id="home">
-<header class="hero hvid" id="top"><div class="hbg" aria-hidden="true"><video id="hbgv" muted playsinline autoplay loop preload="none"></video></div><div class="wrap hintro">
+<header class="hero hvid" id="top"><div class="hbg" aria-hidden="true"><video id="hbgv" muted playsinline autoplay loop preload="none" poster="/img/hero-poster.jpg"></video></div><div class="wrap hintro">
   <span class="kicker" data-t="kicker">خمسة ستريمرز · بيت واحد</span>
   <h1 data-t="h1" data-html="1">قروب <span>الفلة</span></h1>
   <p class="lead" data-t="lead">كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.</p>
@@ -50,6 +50,14 @@
   <div class="wrap"><div class="race" id="race"><h3 data-t="race">سباق المتابعين</h3><div id="bars"></div></div><div id="filt" hidden></div><div id="grid" hidden></div></div>
   <div class="wrap enterwrap"><a class="btn r enter" href="#villa" data-t="enterVilla">دخول الفلة</a></div>
 </section>
+
+<section class="band daily" id="daily"><div class="wrap">
+  <div class="sec-h"><h2 data-t="dH">تحدي الفلة اليومي</h2><p data-t="dP">5 أسئلة كل يوم، نفسها للكل. تقدر تلعب مرة وحدة باليوم.</p></div>
+  <div class="dgrid">
+    <div class="dcard" id="dly" aria-live="polite"></div>
+    <div class="dcard fancard" id="fan"></div>
+  </div>
+</div></section>
 
 <section class="stats" id="stats"><div class="wrap"><div class="sec-h"><h2 id="stH"></h2><p id="stP"></p></div><div class="stgrid" id="stgrid"></div></div></section>
 
@@ -158,10 +166,12 @@
 </div><div class="wrap fbot"><span data-t="foot">قروب الفلة © 2026</span><span><span data-t="design">تصميم</span> <a href="https://www.instagram.com/mawqe3_sa" class="ltr">@mawqe3_sa</a></span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <a class="totop" id="totop" href="#top" aria-label="top">↑</a>
+<nav class="bnav" id="bnav" aria-label="mobile"></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/games.js" defer></script>
 <script src="/lux.js" defer></script>
+<script src="/daily.js" defer></script>
 </body>
 </html>

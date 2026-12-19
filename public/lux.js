@@ -14,6 +14,24 @@ const L = {
 const t = (k) => L[V.lang()][k];
 const S = V.S;
 
+/* lighter effects on weak phones or data saver */
+(() => { const n = navigator, c = n.connection || {};
+  if (c.saveData || (n.deviceMemory && n.deviceMemory <= 3) || (n.hardwareConcurrency && n.hardwareConcurrency <= 3)) document.documentElement.classList.add("lite"); })();
+
+/* bottom bar on phones */
+const BN = { ar: [["top", "الرئيسية"], ["members", "الأعضاء"], ["daily", "التحدي"], ["clips", "الكليبات"], ["fun", "العب"]],
+  en: [["top", "Home"], ["members", "Members"], ["daily", "Daily"], ["clips", "Clips"], ["fun", "Play"]] };
+const BI = { top: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>', members: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',
+  daily: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', clips: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  fun: '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/>' };
+function bnav() { const n = $("bnav"); if (!n) return;
+  n.innerHTML = BN[V.lang()].map(([id, l]) => `<a href="#${id}" data-bn="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${BI[id]}</svg><span>${l}</span></a>`).join(""); bnSpy(); }
+function bnSpy() { const n = $("bnav"); if (!n || document.getElementById("home").hidden) return; let cur = "top";
+  for (const [id] of BN.ar) { const el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = id; }
+  if ($("games") && $("games").getBoundingClientRect().top < innerHeight * 0.45) cur = "fun";
+  if ($("story") && $("story").getBoundingClientRect().top < innerHeight * 0.45) cur = "";
+  n.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.bn === cur)); }
+
 /* intro: once per visit, never longer than ~1.4s */
 (() => {
   const el = $("intro"); if (!el) return;
@@ -32,6 +50,7 @@ function onScroll() {
   if (prog) prog.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
   nav && nav.classList.toggle("scrolled", y > 40);
   top && top.classList.toggle("on", y > innerHeight * 1.2);
+  bnSpy();
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
@@ -74,7 +93,8 @@ function stats() {
   const g = $("stgrid"); if (!g) return;
   $("stH").textContent = t("stH"); $("stP").textContent = t("stP");
   const cl = allClips(), first = V.M.map((m) => m.since).sort()[0];
-  const vals = [V.total(), cl.length, cl.reduce((a, c) => a + (c.views || 0), 0), +first.slice(0, 4)];
+  const meta = !S.full && S.meta, sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  const vals = [V.total(), meta ? sum(meta.counts) : cl.length, meta ? sum(meta.views) : cl.reduce((a, c) => a + (c.views || 0), 0), +first.slice(0, 4)];
   g.innerHTML = vals.map((v, i) => `<div class="stcard"><b class="ltr" data-to="${v}" data-plain="${i === 3 ? 1 : ""}">${statsDone || i === 3 ? (i === 3 ? v : V.fmt(v)) : 0}</b><span>${t("st")[i]}</span></div>`).join("");
   if (statsDone || g._io) return;
   const io = g._io = new IntersectionObserver((es) => { if (!es.some((x) => x.isIntersecting)) return; io.disconnect(); statsDone = true;
@@ -123,7 +143,8 @@ if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motio
   document.addEventListener("pointerout", (e) => { const p = e.target.closest && e.target.closest(".lpic"); if (p && !p.contains(e.relatedTarget)) p.style.transform = ""; });
 }
 
-function all() { marquee(); liveStage(); stats(); hof(); scan(); }
+function all() { bnav(); marquee(); liveStage(); stats(); hof(); scan(); }
 addEventListener("villa:data", all); addEventListener("villa:lang", all); addEventListener("villa:live", () => { marquee(); liveStage(); });
+addEventListener("villa:clips", stats);
 all();
 }

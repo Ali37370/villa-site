@@ -549,3 +549,80 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .hmeta b{font-size:15px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hmeta small{color:var(--mut);font-size:13px}
 .lsnow h3{font-size:24px}
+
+/* ===== phase 1: hero fallback, daily challenge, fan card, bottom bar, lite mode ===== */
+.hbg{background:#0c0b10 url(/img/hero-poster.jpg) center/cover no-repeat}
+.daily{background:radial-gradient(ellipse at 80% 0%,rgba(230,182,94,.10),transparent 55%),var(--bg)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.dcard{position:relative;padding:clamp(18px,2.4vw,28px);border-radius:28px;background:linear-gradient(180deg,#17141d,#100e15);border:1px solid #2c2633;min-height:320px}
+.dcard h3{font-size:clamp(26px,3vw,34px)}
+.dcard p{color:var(--mut);margin:8px 0 0}
+.btn.big{min-height:54px;padding:0 28px;font-size:17px;width:100%;margin-top:16px}
+.dintro{display:grid;gap:4px}
+.dday{justify-self:start;font-size:12px;color:var(--sand);border:1px solid rgba(230,182,94,.4);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dstats div{padding:14px;border-radius:18px;background:var(--bg3);border:1px solid var(--line)}
+.dstats b{display:block;font:400 38px/1 "Bebas Neue",sans-serif;color:var(--sand)}
+.dstats span{font-size:13px;color:var(--mut)}
+.ddots{display:flex;gap:6px;margin-bottom:12px}
+.ddots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.ddots i.on{background:var(--sand)}.ddots i.cur{background:var(--red)}
+.dqh{display:grid;gap:2px;margin-bottom:12px}
+.dqh span{font-size:13px;color:var(--mut)}
+.dqh b{font-size:18px}
+.dvid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.dvid video,.dvid img{width:100%;height:100%;object-fit:cover;display:block}
+.dopts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.dopts button,.ffav button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:16px;background:var(--bg3);border:2px solid transparent;color:var(--ink);font:600 13px inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.dopts img{width:46px;height:46px;border-radius:50%}
+.dopts button:hover,.ffav button:hover{border-color:var(--line)}
+.dopts button[aria-pressed=true],.ffav button[aria-pressed=true]{border-color:var(--sand);background:rgba(230,182,94,.1);transform:translateY(-2px)}
+.dres{display:grid;gap:12px}
+.ddone{justify-self:start;font-size:13px;font-weight:700;color:#06140a;background:var(--kick);border-radius:99px;padding:4px 12px}
+.dscore{display:flex;gap:18px;align-items:center}
+.dscore>b{font:400 90px/1 "Bebas Neue",sans-serif;background:linear-gradient(180deg,#ffe3a6,var(--sand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dscore small{font-size:40px}
+.dscore p b{color:var(--sand)}
+.drev{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.drev li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:var(--bg3);border:1px solid var(--line)}
+.drev .th{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.drev span{display:grid;min-width:0}
+.drev b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drev small{color:var(--mut);font-size:12px}
+.drev i{margin-inline-start:auto;font-style:normal;font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.drev li.ok i{background:rgba(83,252,24,.15);color:var(--kick)}.drev li.no i{background:rgba(227,38,47,.15);color:#ff5a62}
+.dback{margin:0;color:var(--mut);font-size:14px}.dback b{color:var(--ink)}
+.dmsg{text-align:center;color:var(--mut);margin-top:12px}
+.dload{display:flex;justify-content:center;gap:8px;padding-top:120px}
+.dload i{width:10px;height:10px;border-radius:50%;background:var(--sand);animation:dl 1s infinite alternate}
+.dload i:nth-child(2){animation-delay:.2s}.dload i:nth-child(3){animation-delay:.4s}
+@keyframes dl{to{opacity:.2;transform:translateY(-8px)}}
+.flabel{display:grid;gap:6px;margin-top:14px;font-size:14px;font-weight:600}
+.flabel input{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);padding:0 14px;font:16px inherit;font-family:inherit}
+.flabel input:focus{outline:2px solid var(--sand);border-color:transparent}
+.ffav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
+.ffav img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover}
+.fout{margin-top:16px;display:grid;gap:12px}
+.fout img{width:100%;border-radius:18px;border:1px solid rgba(230,182,94,.4);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fbtns{display:flex;gap:10px}.fbtns>*{flex:1}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.dopts{gap:6px}.dopts img{width:38px;height:38px}.dopts button{font-size:12px}}
+
+.bnav{display:none}
+@media(max-width:860px){
+  .mnav{display:none!important}
+  .bnav{position:fixed;z-index:45;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,#0c0b10 86%,transparent);backdrop-filter:blur(14px);border-top:1px solid #2c2633}
+  .bnav a{display:grid;justify-items:center;gap:2px;padding:6px 0;text-decoration:none;color:var(--mut);font-size:11px;font-weight:700;border-radius:14px}
+  .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .bnav a.on{color:var(--sand)}
+  .bnav a.on svg{filter:drop-shadow(0 0 6px rgba(230,182,94,.5))}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .totop{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+  .btn{min-height:50px}
+}
+#room:not([hidden]) ~ .bnav{display:none}
+.lite body::after{display:none}
+.lite .nav,.lite .bnav{backdrop-filter:none;background:#0c0b10}
+.lite .mtrack{animation-duration:70s}
+.lite .lsplayer,.lite .lrow.on{box-shadow:none}
