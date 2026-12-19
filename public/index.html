@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-in"><svg viewBox="0 0 40 40"><path class="ih" d="M5 19 20 6l15 13v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="none" stroke="#e6b65e" stroke-width="2.4" stroke-linejoin="round"/><rect class="id" x="15" y="22" width="10" height="14" rx="2" fill="#e3262f"/></svg><b>قروب الفلة</b></div></div>
+<div class="sprog" id="sprog" aria-hidden="true"></div>
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 20 6l15 13v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="none" stroke="#e6b65e" stroke-width="3" stroke-linejoin="round"/><rect x="15" y="22" width="10" height="14" rx="2" fill="#e3262f"/></svg><span data-t="brand">قروب الفلة</span></a>
   <ul class="links" id="links"></ul>
@@ -35,13 +37,21 @@
   </div>
   <div class="hctas"><a class="btn r" href="#members" data-t="meet">تعرّف عليهم ↓</a><a class="btn g" href="#villa" data-t="enterVilla">دخول الفلة</a></div>
   <p class="hnow" id="hnow"></p>
-</div></header>
+</div><a class="scrollcue" href="#members" aria-label="scroll"><i></i></a></header>
+<div class="marq" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<section class="band livestage" id="livestage" hidden><div class="wrap">
+  <div class="sec-h"><h2 id="lsH"></h2><p id="lsP"></p></div>
+  <div class="lsgrid"><div class="lsplayer" id="lsplayer"></div><aside class="lsside" id="lsside"></aside></div>
+</div></section>
 
 <section class="lineup" id="members"><div class="wrap"><div class="sec-h"><h2 data-t="membersH">سكّان الفلة</h2><p id="fnote"></p></div></div>
   <div class="wrap" id="lineupRows"></div>
   <div class="wrap"><div class="race" id="race"><h3 data-t="race">سباق المتابعين</h3><div id="bars"></div></div><div id="filt" hidden></div><div id="grid" hidden></div></div>
   <div class="wrap enterwrap"><a class="btn r enter" href="#villa" data-t="enterVilla">دخول الفلة</a></div>
 </section>
+
+<section class="stats" id="stats"><div class="wrap"><div class="sec-h"><h2 id="stH"></h2><p id="stP"></p></div><div class="stgrid" id="stgrid"></div></div></section>
 
 <section class="villa-band" id="villa"><div class="wrap">
   <svg class="villa" viewBox="0 0 980 470" role="img" aria-labelledby="villaT">
@@ -72,6 +82,8 @@
   </svg>
   <div class="hrow"><p class="hint" data-t="hint">اضغط على أي نافذة تفتح غرفة صاحبها</p><button class="btn g" id="rnd" type="button" data-t="rnd">دق الجرس… افتح لي غرفة عشوائية</button></div>
 </div></section>
+
+<section class="band hof" id="hof"><div class="wrap"><div class="sec-h"><h2 id="hofH"></h2><p id="hofP"></p></div><div class="hofrow" id="hofrow"></div></div></section>
 
 <section class="band clips-band" id="clips"><div class="wrap">
   <div class="sec-h"><h2 data-t="clipsH">أقوى الكليبات</h2><p data-t="clipsP">كل كليبات الفلة من كيك. اضغط وشغّل هنا.</p></div>
@@ -145,9 +157,11 @@
   <div class="fkick" id="fkick"></div>
 </div><div class="wrap fbot"><span data-t="foot">قروب الفلة © 2026</span><span><span data-t="design">تصميم</span> <a href="https://www.instagram.com/mawqe3_sa" class="ltr">@mawqe3_sa</a></span></div></footer>
 <div class="toast" id="toast" role="status"></div>
+<a class="totop" id="totop" href="#top" aria-label="top">↑</a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/games.js" defer></script>
+<script src="/lux.js" defer></script>
 </body>
 </html>

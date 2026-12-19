@@ -409,6 +409,7 @@ addEventListener("hashchange", () => { inRoom = false; route(); });
 async function loadLive() {
   try { const d = await getJSON("/api/live"); if (d && d.members) { S.live = d.members; S.liveOk = true; } } catch (e) {}
   renderHero(); renderWins(); renderMembers(); renderTotals(); if (inRoom) route();
+  window.dispatchEvent(new Event("villa:live"));
 }
 async function loadAll() {
   const [data, clips, vote] = await Promise.allSettled([getJSON("/api/data"), getJSON("/clips/seed.json"), getJSON("/api/vote")]);
@@ -417,11 +418,12 @@ async function loadAll() {
   else { try { S.clips = (await getJSON("/clips/seed.json")).members || {}; } catch (e) {} }
   if (vote.status === "fulfilled" && vote.value && vote.value.week) S.vote = vote.value;
   Q.cur = null; SQ.cur = null; renderAll(); route(); heroVideo();
+  window.dispatchEvent(new Event("villa:data"));
 }
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { S.raceSeen = true; fillBars(); io.disconnect(); } }, { threshold: .3 }); io.observe($("race")); }
 else { S.raceSeen = true; }
 
-window.VILLA = { M, logo, short, lang: () => S.lang };
+window.VILLA = { M, logo, short, nm, esc, fmt, photo, playClip, isLive, total, S, lang: () => S.lang };
 applyLang(); route();
 loadAll(); loadLive();
 setInterval(loadLive, 60000);
