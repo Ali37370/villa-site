@@ -27,6 +27,29 @@ const L = {
     tagline: "Not just a group.. this is our villa, and you're family." },
 };
 const t = (k) => L[V.lang()][k];
+const BADGES = [
+  ["first_day", "1", "common", "أول يوم", "لعبت أول تحدي يومي", "First day", "Played your first daily challenge"],
+  ["team", "ف", "common", "عضو فريق", "انضميت لفريق", "Team player", "Joined a team"],
+  ["pts100", "100", "common", "100 نقطة", "جمعت 100 نقطة", "100 points", "Reached 100 points"],
+  ["streak3", "3", "common", "3 أيام", "لعبت 3 أيام ورا بعض", "3-day streak", "Played 3 days in a row"],
+  ["perfect", "5/5", "rare", "العلامة الكاملة", "جبت 5 من 5 في تحدي", "Perfect score", "Got 5 of 5 in a challenge"],
+  ["pts500", "500", "rare", "500 نقطة", "جمعت 500 نقطة", "500 points", "Reached 500 points"],
+  ["streak7", "7", "rare", "أسبوع كامل", "لعبت 7 أيام ورا بعض", "Full week", "Played 7 days in a row"],
+  ["pts1000", "1K", "epic", "1000 نقطة", "جمعت 1000 نقطة", "1,000 points", "Reached 1,000 points"],
+  ["founder", "2026", "epic", "من أول الساكنين", "سجّلت في الفلة قبل 2027", "Early resident", "Joined before 2027"],
+  ["streak30", "30", "legend", "شهر كامل", "لعبت 30 يوم ورا بعض", "Full month", "Played 30 days in a row"],
+];
+const bName = (id) => { const b = BADGES.find((x) => x[0] === id); return b ? (V.lang() === "ar" ? b[3] : b[5]) : id; };
+const RAR = { ar: { common: "عادي", rare: "نادر", epic: "مميز", legend: "أسطوري" }, en: { common: "Common", rare: "Rare", epic: "Epic", legend: "Legendary" } };
+function badgeGrid(earned, showLocked) {
+  const got = new Map((earned || []).map((b) => [b.id, b.at]));
+  const list = BADGES.filter((b) => showLocked || got.has(b[0]));
+  if (!list.length) return "";
+  return `<ul class="badges">${list.map((b) => { const on = got.has(b[0]), ar = V.lang() === "ar";
+    return `<li class="bd ${b[2]}${on ? "" : " locked"}" title="${esc(ar ? b[4] : b[6])}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="24"/><text x="32" y="38" text-anchor="middle">${esc(b[1])}</text></svg>
+      <b>${esc(ar ? b[3] : b[5])}</b><small>${esc(on ? RAR[V.lang()][b[2]] : (ar ? b[4] : b[6]))}</small></li>`; }).join("")}</ul>`;
+}
+function toastBadges(ids) { if (!ids || !ids.length) return; const n = ids.map(bName).join("، "); setTimeout(() => toast((V.lang() === "ar" ? "وسام جديد: " : "New badge: ") + n), 900); }
 const errT = (e) => t("err")[e] || t("err").def;
 const bySlug = (s) => V.M.find((m) => m.slug === s);
 const toast = (m) => { const el = $("toast"); if (!el) return; el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); };
@@ -34,7 +57,7 @@ const level = (pts) => { const l = Math.floor(Math.sqrt((pts || 0) / 40)) + 1, a
 const ago = (d) => new Date(d).toLocaleDateString(V.lang() === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { year: "numeric", month: "long" });
 
 let ME = null, ready = false, OFF = false, KICK = false;
-const ID = { me: () => ME, ready: () => ready, off: () => OFF, openJoin, refresh };
+const ID = { me: () => ME, ready: () => ready, off: () => OFF, openJoin, refresh, toastBadges, bName };
 V.id = ID;
 
 async function api(body) {
@@ -134,7 +157,7 @@ function card(p, mine) {
     <div class="idhead">
       <div class="idav">${m ? `<img src="${V.logo(m)}" alt="" width="48" height="48">` : `<b>${esc(p.nick.slice(0, 1))}</b>`}<span class="idlv" title="${esc(t("level"))}">${lv.l}</span></div>
       <div class="idname"><h1>${esc(p.nick)}</h1><span class="ltr">@${esc(p.handle)}</span>
-        <div class="idtags">${m ? `<span>${esc(t("fanOf"))} ${esc(V.short(m))}</span>` : ""}${p.kick ? `<span class="k">${esc(t("kickOn"))}</span>` : ""}<span>${esc(t("joined"))} ${esc(ago(p.created_at))}</span></div></div>
+        <div class="idtags">${p.team ? `<span class="tm">${esc(V.lang() === "ar" ? "فريق " : "Team ")}${esc(V.short(bySlug(p.team)))}</span>` : ""}${m ? `<span>${esc(t("fanOf"))} ${esc(V.short(m))}</span>` : ""}${p.kick ? `<span class="k">${esc(t("kickOn"))}</span>` : ""}<span>${esc(t("joined"))} ${esc(ago(p.created_at))}</span></div></div>
     </div>
     <div class="idxp"><div class="idxpbar"><i style="width:${lv.p}%"></i></div><span>${esc(t("level"))} <b class="ltr">${lv.l}</b> · <span class="ltr">${V.fmt(p.total)} / ${V.fmt(lv.next)}</span></span></div>
     <div class="idstats">
@@ -145,6 +168,9 @@ function card(p, mine) {
       <div><b class="ltr">${p.days}</b><span>${esc(t("days"))}</span></div>
       <div><b class="ltr">${p.best_daily}/5</b><span>${esc(t("bestDaily"))}</span></div>
     </div>
+    <h2>${esc(V.lang() === "ar" ? "الأوسمة" : "Badges")} <small class="idmut ltr">${(p.badges || []).length} / ${BADGES.length}</small></h2>
+    ${badgeGrid(p.badges, mine) || `<p class="idmut">${esc(V.lang() === "ar" ? "ما عنده أوسمة للحين." : "No badges yet.")}</p>`}
+    ${mine && !p.team ? `<a class="btn g" href="/#arena">${esc(V.lang() === "ar" ? "اختار فريقك في الدوري" : "Pick your team in the league")}</a>` : ""}
     <h2>${esc(t("recent"))}</h2>
     ${p.recent && p.recent.length ? `<ol class="idrecent">${p.recent.map((r) => `<li><span class="ltr">${esc(r.day)}</span><i style="--w:${r.correct * 20}%"></i><b class="ltr">${r.correct}/5</b><small class="ltr">+${r.points}</small></li>`).join("")}</ol>` : `<p class="idmut">${esc(t("noRecent"))}</p>`}
     ${mine ? `<div class="idacts"><a class="btn r" href="/#daily">${esc(t("play"))}</a><button class="btn g" type="button" data-idact="share">${esc(t("share"))}</button><button class="btn g" type="button" data-idact="edit">${esc(t("edit"))}</button></div>

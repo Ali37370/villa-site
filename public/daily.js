@@ -100,7 +100,7 @@ document.addEventListener("click", async (e) => {
     try {
       const r = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: G.ans, pid }), credentials: "same-origin" });
       const j = await r.json();
-      if (j.played) { G.played = j.played; G.player = j.me || j.player; G.legacy = !!j.legacy; G.st = "result"; if (V.id && !j.legacy) V.id.refresh(); }
+      if (j.played) { G.played = j.played; G.player = j.me || j.player; G.legacy = !!j.legacy; G.st = "result"; if (V.id && !j.legacy) { V.id.refresh(); V.id.toastBadges(j.new_badges); } }
       else if (j.error === "no_session" && V.id) { const keep = G.ans.slice(); V.id.openJoin(async () => { G.ans = keep; G.st = "send"; render(); const r2 = await fetch("/api/daily", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ day: G.data.day, answers: keep }), credentials: "same-origin" }); const j2 = await r2.json(); if (j2.played) { G.played = j2.played; G.player = j2.me; G.st = "result"; V.id.refresh(); } else { G.st = "err"; G.err = t("err"); } render(); fan(); }); G.st = "q"; G.i = 4; render(); return; }
       else if (j.error === "new_day") { G.st = "load"; render(); return load(); }
       else { G.st = "err"; G.err = j.error === "limit" ? t("limit") : t("err"); }

@@ -59,6 +59,12 @@ export default async (req, context) => {
     if (!player && !t) return json({ claimed: false });
     return json(await rpc("villa_claim", { p_token_hash: h, p_pid: b.pid, p_player: player, p_today: t }));
   }
+  if (b.action === "team") {
+    if (!MEMBERS.includes(b.team)) return json({ error: "bad_team" }, 400);
+    if (!(await limit(req, context, "team", 10, 3600))) return json({ error: "limit" }, 429);
+    const r = await rpc("villa_team", { p_token_hash: h, p_team: b.team });
+    return json(r, r.error === "no_session" ? 401 : r.error ? 400 : 200);
+  }
   if (b.action === "logout") { await rpc("villa_logout", { p_token_hash: h }); return json({ ok: true }, 200, { "set-cookie": clearSid() }); }
   return json({ error: "action" }, 400);
 };
