@@ -9,7 +9,7 @@ const L = {
     sending: "نحسب نتيجتك…", res: (c) => `جبت ${c} من 5`, pts: "نقطة", streak: "يوم ورا يوم", total: "مجموع نقاطك", bonus: "منها مكافأة السلسلة",
     back: "التحدي الجاي بعد", done: "لعبت تحدي اليوم ✓", yours: "اخترت", right: "الصح", makeCard: "سوّ بطاقتك",
     err: "التحدي ما اشتغل الحين، جرب بعد شوي.", limit: "وصلت الحد اليومي من هذا الجهاز.", intro: "نشغّل لك 5 كليبات حقيقية من بثوثهم، وانت خمّن كل كليب من قناة مين. كل جواب صح بـ10 نقاط، والـ5 من 5 لها 10 زيادة، وكل يوم تلعب ورا بعض يزيد نقاطك.",
-    nickL: "اسمك المستعار", nickP: "مثلاً: أبو فهد", favL: "عضوك المفضل", gen: "اطلع بطاقتي", dl: "حمّل البطاقة", share: "شاركها",
+    nickL: "اسمك المستعار", nickP: "مثلاً: أبو فهد…", favL: "عضوك المفضل", gen: "اطلع بطاقتي", dl: "حمّل البطاقة", share: "شاركها",
     fanH: "أنا من جمهور الفلة", fanP: "اختار عضوك المفضل واكتب اسمك، وتطلع لك بطاقة تنزلها بالستوري.", fav: "العضو المفضل لي", member: "من جمهور الفلة",
     st1: "يوم ورا يوم", st2: "نقطة بالتحدي", h: "س", mn: "د",
     needId: "عشان تنحسب نقاطك وتدخل الترتيب، سوّ حسابك في الفلة (ALVILLA ID). ياخذ ثواني، بدون إيميل.", joinStart: "سوّ حسابي وابدأ", keep: "سوّ حسابك عشان تنحفظ نقاط اليوم باسمك", keepBtn: "احفظ نقاطي" },
@@ -17,7 +17,7 @@ const L = {
     sending: "Scoring…", res: (c) => `You got ${c} of 5`, pts: "points", streak: "day streak", total: "Your total points", bonus: "streak bonus included",
     back: "Next challenge in", done: "You played today ✓", yours: "You picked", right: "Answer", makeCard: "Make your card",
     err: "The challenge isn't available right now, try again soon.", limit: "Daily limit reached on this device.", intro: "We play 5 real clips from their streams and you guess whose channel each one is from. Each right answer is 10 points, 5 of 5 gets 10 more, and playing days in a row adds a bonus.",
-    nickL: "Your nickname", nickP: "e.g. Abu Fahad", favL: "Your favourite member", gen: "Make my card", dl: "Download card", share: "Share",
+    nickL: "Your nickname", nickP: "e.g. Abu Fahad…", favL: "Your favourite member", gen: "Make my card", dl: "Download card", share: "Share",
     fanH: "I'm Villa fam", fanP: "Pick your favourite member and your name to get a card for your story.", fav: "My favourite", member: "Villa fam",
     st1: "day streak", st2: "challenge points", h: "h", mn: "m",
     needId: "To count your points and join the rankings, make your Villa account (ALVILLA ID). Takes seconds, no email.", joinStart: "Create account & start", keep: "Make an account to keep today's points", keepBtn: "Keep my points" },
@@ -70,7 +70,7 @@ function render() {
     const q = G.data.qs[G.i], picked = G.ans[G.i];
     box.innerHTML = `<div class="dq">${dots(G.i)}<div class="dqh"><span>${esc(t("q")(G.i + 1))}</span><b>«${esc(q.title)}»</b></div>
       <div class="dvid" id="dvid"></div>
-      <div class="dopts">${V.M.map((m) => `<button type="button" data-pick="${m.slug}" aria-pressed="${picked === m.slug}"><img src="${V.logo(m)}" alt="">${esc(V.short(m))}</button>`).join("")}</div>
+      <div class="dopts">${V.M.map((m) => `<button type="button" data-pick="${m.slug}" aria-pressed="${picked === m.slug}"><img src="${V.logo(m)}" alt="" width="48" height="48">${esc(V.short(m))}</button>`).join("")}</div>
       <button class="btn r big" type="button" data-d="next" ${picked ? "" : "disabled"}>${esc(G.i === 4 ? t("finish") : t("next"))}</button></div>`;
     playIn($("dvid"), q); return; }
   if (G.st === "send") { box.innerHTML = `<div class="dload"><i></i><i></i><i></i></div><p class="dmsg">${esc(t("sending"))}</p>`; return; }
@@ -114,7 +114,7 @@ let F = { fav: getFav() || "osamah", nick: getNick(), url: null };
 function fan() {
   const box = $("fan"); if (!box) return;
   box.innerHTML = `<h3>${esc(t("fanH"))}</h3><p>${esc(t("fanP"))}</p>
-    <label class="flabel">${esc(t("nickL"))}<input id="fnick" maxlength="20" placeholder="${esc(t("nickP"))}" value="${esc(F.nick)}" autocomplete="nickname"></label>
+    <label class="flabel">${esc(t("nickL"))}<input id="fnick" name="nick" maxlength="20" spellcheck="false" placeholder="${esc(t("nickP"))}" value="${esc(F.nick)}" autocomplete="nickname"></label>
     <span class="flabel">${esc(t("favL"))}</span>
     <div class="ffav">${V.M.map((m) => `<button type="button" data-fav="${m.slug}" aria-pressed="${F.fav === m.slug}" aria-label="${esc(V.nm(m))}"><b class="fbox"><img class="fph" src="${m.full || V.photo(m)}" alt="" loading="lazy"><i class="fck" aria-hidden="true"></i></b><span>${esc(V.short(m))}</span></button>`).join("")}</div>
     <button class="btn r big" type="button" id="fgen">${esc(t("gen"))}</button>

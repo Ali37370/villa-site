@@ -44,7 +44,7 @@ function shell() {
   [PZ, RPS, XO][tab].render();
 }
 $("gtabs").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return; tab = +b.dataset.g; shell(); });
-const pickRow = (cur, attr) => `<div class="gpick">${V.M.map((m) => `<button type="button" ${attr}="${m.id}" aria-pressed="${m.id === cur}" title="${esc(V.short(m))}"><img src="${V.logo(m)}" alt=""><span>${esc(V.short(m))}</span></button>`).join("")}</div>`;
+const pickRow = (cur, attr) => `<div class="gpick">${V.M.map((m) => `<button type="button" ${attr}="${m.id}" aria-pressed="${m.id === cur}" title="${esc(V.short(m))}"><img src="${V.logo(m)}" alt="" width="48" height="48"><span>${esc(V.short(m))}</span></button>`).join("")}</div>`;
 function confetti(el) {
   const c = document.createElement("div"); c.className = "conf";
   c.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${["#e3262f", "#e6b65e", "#53fc18", "#f4efe6"][i % 4]};animation-delay:${Math.random() * .4}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join("");

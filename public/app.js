@@ -46,7 +46,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 
 /* ---------------- words ---------------- */
 const T = {
- ar:{ room:"غرفة", lvl0:"الدور الأرضي", lvl1:"الدور الأول", lvl2:"السطح", villaCap:"الواجهة الأمامية", dH:"تحدي الفلة اليومي", dP:"5 أسئلة كل يوم، نفسها للكل. تلعب مرة وحدة باليوم.", brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", meet:"تعرّف عليهم ↓", footP:"خمسة ستريمرز، بيت واحد. من الشقة إلى الفلة.", nowPlaying:"يشتغل الحين: كليب من قناة", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
+ ar:{ room:"غرفة", lvl0:"الدور الأرضي", lvl1:"الدور الأول", lvl2:"السطح", villaCap:"الواجهة الأمامية", dH:"تحدي الفلة اليومي", dP:"5 أسئلة كل يوم، نفسها للكل. تلعب مرة وحدة باليوم.", brand:"قروب الفلة", kicker:"خمسة ستريمرز في بيت واحد", meet:"تعرّف عليهم", footP:"خمسة ستريمرز، بيت واحد. من الشقة إلى الفلة.", nowPlaying:"يشتغل الحين: كليب من قناة", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
@@ -68,7 +68,7 @@ const T = {
   followOn:n=>`تابع ${n} على كيك`, rank:"ترتيبه في القروب بعدد المتابعين", share:"من مجموع متابعين القروب", since:"على كيك من", kickF:"متابع على كيك",
   hisClips:"كليباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
- en:{ room:"ROOM", lvl0:"Ground floor", lvl1:"First floor", lvl2:"Roof", villaCap:"Front elevation", dH:"The Villa daily challenge", dP:"5 questions a day, the same for everyone. One try a day.", brand:"The Villa", kicker:"Five streamers · one house", meet:"Meet them ↓", footP:"Five streamers, one house. From the apartment to the villa.", nowPlaying:"Now playing: a clip from", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
+ en:{ room:"ROOM", lvl0:"Ground floor", lvl1:"First floor", lvl2:"Roof", villaCap:"Front elevation", dH:"The Villa daily challenge", dP:"5 questions a day, the same for everyone. One try a day.", brand:"The Villa", kicker:"Five streamers, one house", meet:"Meet them", footP:"Five streamers, one house. From the apartment to the villa.", nowPlaying:"Now playing: a clip from", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
@@ -144,10 +144,18 @@ function heroVideo() {
     $("hnow").innerHTML = `<i class="dot"></i>${esc(t("nowPlaying"))} <a href="#${c.m.id}">${esc(short(c.m))}</a>`;
   };
   play(); clearInterval(hbgTimer); hbgTimer = setInterval(play, 16000);
+  const pb = $("hvpause"); if (!pb) return;
+  pb.hidden = false;
+  pb.onclick = () => { const paused = pb.getAttribute("aria-pressed") === "true";
+    if (paused) { v.play().catch(() => {}); hbgTimer = setInterval(play, 16000); }
+    else { v.pause(); clearInterval(hbgTimer); }
+    pb.setAttribute("aria-pressed", String(!paused));
+    pb.setAttribute("aria-label", paused ? "أوقف فيديو الخلفية" : "شغّل فيديو الخلفية");
+    pb.innerHTML = paused ? '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'; };
 }
 function renderFooter() {
   $("flinks").innerHTML = t("nav").map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join("");
-  $("fkick").innerHTML = M.map((m) => `<a href="https://kick.com/${m.slug}" target="_blank" rel="noopener"><img src="${logo(m)}" alt=""><span class="ltr">${esc(m.hd)}</span></a>`).join("");
+  $("fkick").innerHTML = M.map((m) => `<a href="https://kick.com/${m.slug}" target="_blank" rel="noopener"><img src="${logo(m)}" alt="" width="48" height="48"><span class="ltr">${esc(m.hd)}</span></a>`).join("");
 }
 function renderHero() {
   renderFooter();
@@ -164,7 +172,7 @@ function renderHero() {
         <div class="lcats">${m.cats.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
         <div class="lacts"><a class="btn r" href="#${m.id}">${esc(t("enter"))}</a><a class="btn g" href="https://kick.com/${m.slug}" target="_blank" rel="noopener">${esc(L.live ? t("watchNow") : t("follow"))}</a></div>
       </div>
-      <a class="lpic" href="#${m.id}" aria-label="${esc(nm(m))}"><img src="${esc(img)}" alt="${esc(nm(m))}" loading="lazy" decoding="async" width="720" height="900"><img class="llogo" src="${logo(m)}" alt=""></a>
+      <a class="lpic" href="#${m.id}" aria-label="${esc(nm(m))}"><img src="${esc(img)}" alt="${esc(nm(m))}" loading="lazy" decoding="async" width="720" height="900"><img class="llogo" src="${logo(m)}" alt="" width="48" height="48"></a>
     </article>`; }).join("");
 }
 function renderWins() {
@@ -230,11 +238,11 @@ function allClips() {
 }
 const clipCard = (c, who) => `<button class="clip" type="button" data-clip="${esc(c.id)}">
   <span class="th">${c.thumb ? `<img src="${esc(c.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="art" style="position:absolute;inset:0"><img class="wm" src="${logo(c.m)}" alt=""></span>`}
-   <span class="play"><i></i></span>${c.dur ? `<span class="du">${Math.floor(c.dur / 60)}:${String(c.dur % 60).padStart(2, "0")}</span>` : ""}${who ? `<img class="who" src="${logo(c.m)}" alt="">` : ""}</span>
+   <span class="play"><i></i></span>${c.dur ? `<span class="du">${Math.floor(c.dur / 60)}:${String(c.dur % 60).padStart(2, "0")}</span>` : ""}${who ? `<img class="who" src="${logo(c.m)}" alt="" width="48" height="48">` : ""}</span>
   <b>${esc(cleanTitle(c.title))}</b><small>${esc(short(c.m))}${c.views ? ` · <span class="ltr">${fmt(c.views)}</span> ${t("views")}` : ""}</small></button>`;
 function renderClips() {
   const tabs = [[null, t("all"), null], ...M.map((m) => [m.id, short(m), logo(m)])];
-  $("ctabs").innerHTML = tabs.map(([id, l, im]) => `<button type="button" aria-pressed="${S.clipTab === id}" data-tab="${id || ""}">${im ? `<img src="${im}" alt="">` : ""}${esc(l)}</button>`).join("");
+  $("ctabs").innerHTML = tabs.map(([id, l, im]) => `<button type="button" aria-pressed="${S.clipTab === id}" data-tab="${id || ""}">${im ? `<img src="${im}" alt="" width="48" height="48">` : ""}${esc(l)}</button>`).join("");
   let list = allClips();
   if (S.clipTab) list = list.filter((c) => c.m.id === S.clipTab);
   list = list.sort(S.clipSort === "new" ? (a, b) => String(b.at || "").localeCompare(String(a.at || "")) : (a, b) => (b.views || 0) - (a.views || 0));
@@ -280,7 +288,7 @@ function renderSchedule(target, onlyM) {
   $(target).innerHTML = t("days").map((d, i) => { const ds = rows.filter((s) => s.d === i).sort((a, b) => a.t.localeCompare(b.t));
     if (onlyM && !ds.length) return "";
     return `<div class="day${i === today ? " today" : ""}"><h3>${d}</h3>${i === today ? `<span class="today-tag">${t("today")}</span>` : ""}
-      ${ds.length ? ds.map((s) => { const m = M.find((x) => x.slug === s.m); if (!m) return ""; return `<a class="slot" href="#${m.id}"><img src="${logo(m)}" alt=""><span><b>${s.t}</b><small>${esc(short(m))}${s.title ? " · " + esc(s.title) : ""}</small></span></a>`; }).join("") : `<div class="none">${t("noStream")}</div>`}</div>`; }).join("");
+      ${ds.length ? ds.map((s) => { const m = M.find((x) => x.slug === s.m); if (!m) return ""; return `<a class="slot" href="#${m.id}"><img src="${logo(m)}" alt="" width="48" height="48"><span><b>${s.t}</b><small>${esc(short(m))}${s.title ? " · " + esc(s.title) : ""}</small></span></a>`; }).join("") : `<div class="none">${t("noStream")}</div>`}</div>`; }).join("");
 }
 
 /* ---------------- vote ---------------- */
@@ -288,7 +296,7 @@ function renderVote() {
   const v = S.vote, counts = (v && v.counts) || {}, sum = Object.values(counts).reduce((a, b) => a + b, 0), mine = v && v.voted;
   $("vote").hidden = !!(S.data && S.data.vote === false);
   $("vopts").innerHTML = M.map((m) => { const c = counts[m.slug] || 0, pct = sum ? Math.round(c / sum * 100) : 0;
-    return `<button class="vopt${mine === m.slug ? " mine" : ""}" type="button" data-vote="${m.slug}" ${mine || !v ? "disabled" : ""}><span class="fillv" style="width:${mine ? pct : 0}%"></span><img src="${logo(m)}" alt=""><span>${esc(short(m))}</span>${mine ? `<em>${pct}% · ${c} ${t("votes")}</em>` : ""}</button>`; }).join("");
+    return `<button class="vopt${mine === m.slug ? " mine" : ""}" type="button" data-vote="${m.slug}" ${mine || !v ? "disabled" : ""}><span class="fillv" style="width:${mine ? pct : 0}%"></span><img src="${logo(m)}" alt="" width="48" height="48"><span>${esc(short(m))}</span>${mine ? `<em>${pct}% · ${c} ${t("votes")}</em>` : ""}</button>`; }).join("");
   $("vnote").textContent = !v ? t("voteOff") : mine ? t("voted") + short(M.find((m) => m.slug === mine)) : "";
 }
 async function castVote(m) {
@@ -326,7 +334,7 @@ function newQuiz() {
   Q.cur = pool[Math.floor(Math.random() * pool.length)]; Q.done = false;
   playQuizClip(Q.cur);
   $("qt").textContent = "«" + cleanTitle(Q.cur.title) + "»";
-  $("qopts").innerHTML = M.map((m) => `<button type="button" data-q="${m.id}"><img src="${logo(m)}" alt="">${esc(short(m))}</button>`).join("");
+  $("qopts").innerHTML = M.map((m) => `<button type="button" data-q="${m.id}"><img src="${logo(m)}" alt="" width="48" height="48">${esc(short(m))}</button>`).join("");
   $("qscore").textContent = Q.n ? t("score")(Q.ok, Q.n) : "";
 }
 $("qopts").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (!b || Q.done) return; Q.done = true; Q.n++;
@@ -339,7 +347,7 @@ function newSaid() {
   $("said").hidden = !qs.length; if (!qs.length) return;
   SQ.cur = qs[Math.floor(Math.random() * qs.length)]; SQ.done = false;
   $("st").textContent = "«" + SQ.cur.text + "»";
-  $("sopts").innerHTML = M.map((m) => `<button type="button" data-s="${m.slug}"><img src="${logo(m)}" alt="">${esc(short(m))}</button>`).join("");
+  $("sopts").innerHTML = M.map((m) => `<button type="button" data-s="${m.slug}"><img src="${logo(m)}" alt="" width="48" height="48">${esc(short(m))}</button>`).join("");
   $("sscore").textContent = SQ.n ? t("score")(SQ.ok, SQ.n) : "";
 }
 $("sopts").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b || SQ.done) return; SQ.done = true; SQ.n++;
@@ -367,8 +375,8 @@ function renderPartners() {
   $("announce").hidden = !txt; $("announce").innerHTML = txt ? (a.link ? `<a href="${esc(a.link)}">${esc(txt)}</a>` : esc(txt)) : "";
 }
 function renderStatic() {
-  $("chips").innerHTML = M.map((m) => `<a href="${kickUrl(m)}"><img src="${logo(m)}" alt="">${m.hd}</a>`).join("");
-  $("tl").innerHTML = [...M].sort((a, b) => (a.since < b.since ? -1 : 1)).map((m) => `<a href="#${m.id}"><img src="${logo(m)}" alt=""><b>${esc(short(m))}</b><small>${mon(m.since)}</small></a>`).join("");
+  $("chips").innerHTML = M.map((m) => `<a href="${kickUrl(m)}"><img src="${logo(m)}" alt="" width="48" height="48">${m.hd}</a>`).join("");
+  $("tl").innerHTML = [...M].sort((a, b) => (a.since < b.since ? -1 : 1)).map((m) => `<a href="#${m.id}"><img src="${logo(m)}" alt="" width="48" height="48"><b>${esc(short(m))}</b><small>${mon(m.since)}</small></a>`).join("");
 }
 function renderAll() { renderHero(); renderWins(); renderMembers(); renderTotals(); renderClips(); renderSchedule("week"); renderVote(); renderGallery(); renderPartners(); renderStatic(); if (!Q.cur) newQuiz(); if (!SQ.cur) newSaid(); }
 

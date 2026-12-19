@@ -58,7 +58,7 @@ onScroll();
 /* marquee */
 function marquee() {
   const tr = $("mtrack"); if (!tr) return;
-  const one = V.M.map((m) => `<span class="mi"><img src="${V.logo(m)}" alt=""><b>${V.esc(V.nm(m))}</b><small class="ltr">@${V.esc(m.hd)}</small>${V.isLive(m) ? `<em><i class="dot"></i>${t("live")}</em>` : ""}</span><span class="ms">/</span>`).join("");
+  const one = V.M.map((m) => `<span class="mi"><img src="${V.logo(m)}" alt="" width="48" height="48"><b>${V.esc(V.nm(m))}</b><small class="ltr" translate="no">@${V.esc(m.hd)}</small>${V.isLive(m) ? `<em><i class="dot"></i>${t("live")}</em>` : ""}</span><span class="ms">/</span>`).join("");
   tr.innerHTML = one + one + one;
 }
 
@@ -115,14 +115,14 @@ function hof() {
   $("hof").hidden = false;
   r.innerHTML = picks.map((c, i) => `<button type="button" class="hofcard" data-hof="${V.esc(c.id)}">
     <span class="hth">${c.thumb ? `<img src="${V.esc(c.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="hrank">${i + 1}</span><span class="play"><i></i></span></span>
-    <span class="hmeta"><img src="${V.logo(c.m)}" alt=""><span><b>${V.esc(c.title)}</b><small>${V.esc(V.short(c.m))} · <span class="ltr">${V.fmt(c.views)}</span> ${t("views")}</small></span></span></button>`).join("");
+    <span class="hmeta"><img src="${V.logo(c.m)}" alt="" width="48" height="48"><span><b>${V.esc(c.title)}</b><small>${V.esc(V.short(c.m))} · <span class="ltr">${V.fmt(c.views)}</span> ${t("views")}</small></span></span></button>`).join("");
   r._picks = picks;
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-hof]"); if (!b) return; const c = ($("hofrow")._picks || []).find((x) => x.id === b.dataset.hof); if (c) V.playClip(c); });
 
 /* reveal on scroll (elements already above the fold, or re-rendered later, show at once) */
 const SEL = ".sec-h, .lrow, .stcard, .hofcard, .race, .villa-band svg, .gcard, .about, .tl a, .story-c > div, .follow .wrap > div";
-const rio = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+const rio = false && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
   ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); rio.unobserve(x.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" }) : null;
 function scan() {
   if (!rio) return;
@@ -136,7 +136,7 @@ function scan() {
 let scanQ = 0; new MutationObserver(() => { cancelAnimationFrame(scanQ); scanQ = requestAnimationFrame(scan); }).observe(document.body, { childList: true, subtree: true });
 
 /* gentle tilt on member photos (mouse only) */
-if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (false) {
   document.addEventListener("pointermove", (e) => { const p = e.target.closest && e.target.closest(".lpic"); if (!p) return; const b = p.getBoundingClientRect();
     const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
     p.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`; p.style.setProperty("--gx", (x + .5) * 100 + "%"); p.style.setProperty("--gy", (y + .5) * 100 + "%"); });

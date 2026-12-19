@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const esc = V.esc;
 const L = {
   ar: { join: "سجّل", joinH: "سوّ حسابك في الفلة", joinP: "ALVILLA ID: اسم مستعار وعضوك المفضل بس. بدون إيميل ولا جوال. نقاطك وسلسلتك وترتيبك تنحفظ باسمك.",
-    nick: "اسمك المستعار", nickP: "مثلاً: أبو فهد", fav: "عضوك المفضل", create: "سوّ حسابي", or: "أو", kick: "ادخل بحساب كيك", kickLink: "اربط حساب كيك",
+    nick: "اسمك المستعار", nickP: "مثلاً: أبو فهد…", fav: "عضوك المفضل", create: "سوّ حسابي", or: "أو", kick: "ادخل بحساب كيك", kickLink: "اربط حساب كيك",
     haveCode: "عندك حساب من جهاز ثاني؟ دخّل رمز الاسترجاع", code: "رمز الاسترجاع", restore: "رجّع حسابي",
     recH: "احفظ رمز الاسترجاع", recP: "هذا الرمز يرجّع لك حسابك لو غيرت جوالك أو مسحت المتصفح. ما راح يطلع لك مرة ثانية، صوّره أو انسخه.", copy: "انسخ", copied: "انسخ ✓", saved: "حفظته",
     level: "المستوى", points: "نقطة", rank: "الترتيب", streak: "يوم ورا يوم", bestStreak: "أطول سلسلة", days: "أيام لعبها", bestDaily: "أفضل نتيجة", joined: "انضم", of: "من",
@@ -16,7 +16,7 @@ const L = {
     kickMsg: { new: "تم! سوّينا لك حساب بحساب كيك.", login: "رجعت لحسابك ✓", linked: "ربطنا حساب كيك بحسابك ✓", cancel: "لغيت الدخول بكيك.", fail: "ما زبط الدخول بكيك، جرب مرة ثانية.", expired: "انتهت المهلة، جرب مرة ثانية.", off: "الدخول بكيك مو جاهز للحين.", banned: "هذا الحساب موقوف.", limit: "محاولات كثيرة، جرب بعدين." },
     tagline: "مو مجرد قروب.. هذي فلتنا، وأنتم أهلها." },
   en: { join: "Join", joinH: "Make your Villa account", joinP: "ALVILLA ID: just a nickname and your favourite member. No email, no phone. Your points, streak and rank are saved to your name.",
-    nick: "Nickname", nickP: "e.g. Abu Fahad", fav: "Favourite member", create: "Create my account", or: "or", kick: "Sign in with Kick", kickLink: "Link your Kick account",
+    nick: "Nickname", nickP: "e.g. Abu Fahad…", fav: "Favourite member", create: "Create my account", or: "or", kick: "Sign in with Kick", kickLink: "Link your Kick account",
     haveCode: "Have an account on another device? Enter your recovery code", code: "Recovery code", restore: "Restore my account",
     recH: "Save your recovery code", recP: "This code brings your account back if you change phones or clear your browser. It won't be shown again, so screenshot or copy it.", copy: "Copy", copied: "Copied ✓", saved: "I saved it",
     level: "Level", points: "points", rank: "Rank", streak: "day streak", bestStreak: "Best streak", days: "Days played", bestDaily: "Best score", joined: "Joined", of: "of",
@@ -53,7 +53,7 @@ const legacyPid = () => { try { return localStorage.getItem("villa_pid") || ""; 
 function chip() {
   const a = $("acct"); if (!a) return;
   a.hidden = OFF;
-  if (ME) { const m = bySlug(ME.fav); a.innerHTML = `${m ? `<img src="${V.logo(m)}" alt="">` : `<i class="lvl">${level(ME.total).l}</i>`}<span>${esc(ME.nick)}</span>`; a.classList.add("in"); }
+  if (ME) { const m = bySlug(ME.fav); a.innerHTML = `${m ? `<img src="${V.logo(m)}" alt="" width="48" height="48">` : `<i class="lvl">${level(ME.total).l}</i>`}<span>${esc(ME.nick)}</span>`; a.classList.add("in"); }
   else { a.innerHTML = `<span>${esc(t("join"))}</span>`; a.classList.remove("in"); }
 }
 
@@ -63,13 +63,13 @@ function joinForm() {
   let fav = ""; try { fav = localStorage.getItem("villa_fav") || ""; } catch (e) {}
   let nick = ""; try { nick = localStorage.getItem("villa_nick") || ""; } catch (e) {}
   return `<form class="idjoin" data-idform="join" novalidate><h3>${esc(t("joinH"))}</h3><p>${esc(t("joinP"))}</p>
-    <label class="flabel">${esc(t("nick"))}<input name="nick" maxlength="20" required placeholder="${esc(t("nickP"))}" value="${esc(nick)}" autocomplete="nickname"></label>
+    <label class="flabel">${esc(t("nick"))}<input name="nick" maxlength="20" required spellcheck="false" placeholder="${esc(t("nickP"))}" value="${esc(nick)}" autocomplete="nickname"></label>
     <span class="flabel">${esc(t("fav"))}</span>${favPicker(fav)}<input type="hidden" name="fav" value="${esc(fav)}">
     <p class="iderr" role="alert"></p>
     <button class="btn r big" type="submit">${esc(t("create"))}</button>
     ${KICK ? `<div class="idor"><span>${esc(t("or"))}</span></div><a class="btn k big" href="/api/auth/kick">${esc(t("kick"))}</a>` : ""}
     <details class="idrec"><summary>${esc(t("haveCode"))}</summary>
-      <div class="idrecf"><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" dir="ltr" maxlength="24"><button class="btn g" type="button" data-idact="recover">${esc(t("restore"))}</button></div></details>
+      <div class="idrecf"><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="${esc(t("code"))}" dir="ltr" maxlength="24"><button class="btn g" type="button" data-idact="recover">${esc(t("restore"))}</button></div></details>
   </form>`;
 }
 let joinCb = null;
@@ -132,7 +132,7 @@ function card(p, mine) {
   return `<section class="idcard">
     <div class="idban"${m ? ` style="background-image:linear-gradient(180deg,rgba(12,11,16,.15),#0c0b10 92%),url('${m.full || V.photo(m)}')"` : ""}></div>
     <div class="idhead">
-      <div class="idav">${m ? `<img src="${V.logo(m)}" alt="">` : `<b>${esc(p.nick.slice(0, 1))}</b>`}<span class="idlv" title="${esc(t("level"))}">${lv.l}</span></div>
+      <div class="idav">${m ? `<img src="${V.logo(m)}" alt="" width="48" height="48">` : `<b>${esc(p.nick.slice(0, 1))}</b>`}<span class="idlv" title="${esc(t("level"))}">${lv.l}</span></div>
       <div class="idname"><h1>${esc(p.nick)}</h1><span class="ltr">@${esc(p.handle)}</span>
         <div class="idtags">${m ? `<span>${esc(t("fanOf"))} ${esc(V.short(m))}</span>` : ""}${p.kick ? `<span class="k">${esc(t("kickOn"))}</span>` : ""}<span>${esc(t("joined"))} ${esc(ago(p.created_at))}</span></div></div>
     </div>
