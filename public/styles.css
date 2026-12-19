@@ -701,3 +701,112 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .ffav button[aria-pressed=true] .fph{filter:none;transform:scale(1.06)}
 .ffav button[aria-pressed=true] .fck{opacity:1;transform:none}
 .ffav button[aria-pressed=true] span{color:var(--sand)}
+
+/* =====================================================================
+   ARCHITECTURAL LOOK: hairlines, drawing-sheet labels, corner marks,
+   flat colours. Replaces glows, gradient text, sparkles and emoji.
+   ===================================================================== */
+:root{--hair:rgba(230,182,94,.22);--hair2:rgba(230,182,94,.5);--grid:rgba(230,182,94,.045)}
+.paper,.villa-band,.stats,.daily{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+
+/* villa elevation */
+.villa.arch{width:min(100%,980px);direction:ltr}
+.arch .l1{stroke:var(--sand);stroke-opacity:.85;stroke-width:1.4}
+.arch .l1:not([fill]){fill:none}
+.arch .l2{stroke:var(--sand);stroke-opacity:.42;stroke-width:1;fill:none}
+.arch .l3{stroke:var(--sand);stroke-opacity:.18;stroke-width:1;fill:none}
+.arch .thick{stroke-width:2.6}
+.arch .dot{fill:var(--sand)}
+.arch .lvl text{font:500 11px "IBM Plex Sans Arabic",sans-serif;fill:var(--mut)}
+.arch .cap{font:600 12px "IBM Plex Sans Arabic",sans-serif;fill:var(--mut);letter-spacing:.5px}
+.arch .tb1{font:400 22px Lalezar,sans-serif;fill:var(--sand)}
+.arch .tb2{font:600 9.5px Inter,sans-serif;fill:var(--mut);letter-spacing:2px}
+.arch .win{cursor:pointer;outline:none}
+.arch .wbg{fill:#0b0a0f}
+.arch .wimg{filter:url(#duo);opacity:.78;transition:opacity .3s}
+.arch .win:hover .wimg,.arch .win:focus .wimg{filter:none;opacity:1}
+.arch .frame{fill:none;stroke:var(--sand);stroke-width:2}
+.arch .frame2{fill:none;stroke:var(--sand);stroke-opacity:.45;stroke-width:1}
+.arch .sill{stroke:var(--sand);stroke-opacity:.6;stroke-width:1}
+.arch .wnum{font:600 10.5px Inter,sans-serif;letter-spacing:2px;fill:var(--sand);opacity:.75}
+[dir=rtl] .arch .wnum{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11.5px}
+.arch .wlab{font:600 15px "IBM Plex Sans Arabic",sans-serif;fill:var(--ink)}
+.arch .win:hover .frame,.arch .win:focus-visible .frame{stroke-width:3}
+.arch .win.live .frame{stroke:var(--red);stroke-width:2.6}
+.arch .lv rect{fill:var(--red)}
+.arch .lv text{font:800 10px Inter,sans-serif;letter-spacing:1.5px;fill:#fff}
+.villa-band{padding:clamp(30px,5vw,60px) 0 clamp(20px,3vw,30px)}
+
+/* section headers become drawing-sheet titles */
+#home,#idpage{counter-reset:sheet}
+.sec-h{border-top:1px solid var(--hair);padding-top:16px;position:relative}
+.sec-h::before{counter-increment:sheet;content:"A-" counter(sheet,decimal-leading-zero);position:absolute;top:-9px;inset-inline-start:0;padding-inline-end:10px;background:var(--bg);font:600 11px Inter,sans-serif;letter-spacing:2.5px;color:var(--sand)}
+.sec-h h2{padding-bottom:0}
+.sec-h h2::after{display:none}
+
+/* flat colours instead of gradient text */
+.hero.hvid h1 span,.lrow h2,.stcard b,.idstats .big b,.dscore>b{background:none!important;-webkit-text-fill-color:currentColor;color:inherit}
+.hero.hvid h1 span{color:var(--sand)}
+.stcard b,.idstats .big b{color:var(--ink)}
+.dscore>b{color:var(--sand)}
+.lrow h2{color:var(--ink)}
+
+/* cards: square-ish corners, hairline borders, corner marks, no glow */
+.lrow,.stcard,.dcard,.idcard,.about,.step,.lsside,.lsplayer,.hth,.drev li,.idstats div,.dstats div,.idrecent li,.ffav .fbox,.clip .th,.race,.gcard,.qbox,.card{border-radius:8px!important}
+.lrow,.stcard,.dcard,.about,.step,.lsside,.idcard{background:#100e14!important;border:1px solid var(--hair)!important;box-shadow:none!important;position:relative}
+.lrow.on{border-color:var(--red)!important}
+.stcard::after,.lrow::after,.dcard::after,.about::after,.step::after,.lsside::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:0;width:auto;aspect-ratio:auto;
+  background:
+   linear-gradient(var(--sand),var(--sand)) left top/14px 1px no-repeat,linear-gradient(var(--sand),var(--sand)) left top/1px 14px no-repeat,
+   linear-gradient(var(--sand),var(--sand)) right top/14px 1px no-repeat,linear-gradient(var(--sand),var(--sand)) right top/1px 14px no-repeat,
+   linear-gradient(var(--sand),var(--sand)) left bottom/14px 1px no-repeat,linear-gradient(var(--sand),var(--sand)) left bottom/1px 14px no-repeat,
+   linear-gradient(var(--sand),var(--sand)) right bottom/14px 1px no-repeat,linear-gradient(var(--sand),var(--sand)) right bottom/1px 14px no-repeat}
+.lsplayer{box-shadow:none!important;border:1px solid var(--red)!important}
+.lpic{border-radius:6px!important;box-shadow:none!important;outline:1px solid var(--hair2)!important;outline-offset:6px!important}
+.lpic::before{display:none}
+.livestage{background:var(--bg)}
+
+/* member rows: small "room" label instead of the huge outlined number */
+.lrow::before{content:"ROOM 0" counter(mem);top:14px;inset-inline-start:18px;font:600 11px Inter,sans-serif;letter-spacing:2.5px;color:var(--sand);-webkit-text-stroke:0;opacity:.8}
+[dir=rtl] .lrow::before{content:"غرفة 0" counter(mem);font:600 12px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+.lrow .ltext{padding-top:18px}
+
+/* numbers: plain, with a dimension line under each */
+.stcard b{font-size:clamp(34px,4.2vw,52px)}
+.stcard span{margin-top:14px;padding-top:10px;border-top:1px solid var(--hair);position:relative}
+.stcard span::before,.stcard span::after{content:"";position:absolute;top:-5px;width:1px;height:9px;background:var(--hair2)}
+.stcard span::before{inset-inline-start:0}.stcard span::after{inset-inline-end:0}
+
+/* hall of fame ranks as small sheet numbers */
+.hrank{inset:12px auto auto 12px!important;bottom:auto!important;font:600 12px Inter,sans-serif!important;letter-spacing:2px;color:var(--ink)!important;-webkit-text-stroke:0!important;background:rgba(12,11,16,.75);border:1px solid var(--hair2);padding:4px 8px}
+.hofcard:first-child .hrank{color:#1a1206!important;background:var(--sand);border-color:var(--sand)}
+.hth .play i,.clip .play i{box-shadow:none}
+
+/* story: numbered steps instead of clip-art icons, timeline in five even columns */
+.steps{counter-reset:st}
+.step svg{display:none}
+.step::before{counter-increment:st;content:"0" counter(st);display:block;font:400 46px/1 "Bebas Neue",sans-serif;color:var(--sand);margin-bottom:10px}
+.step.now::before{color:var(--red)}
+.tl{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.tl::before{height:1px!important;background:var(--hair2)!important}
+.tl img{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--hair2)!important}
+@media(max-width:600px){.tl b{font-size:15px}.tl small{font-size:11px}}
+
+/* controls: crisp corners, no gold gradients */
+.btn{border-radius:10px}
+.kicker,.lscat,.lcats span,.idtags span,.dday,.ddone{border-radius:4px!important}
+.acct{background:var(--sand);border-radius:10px}
+.acct.in{background:var(--bg2);border-radius:10px}
+.totop{background:var(--bg2);color:var(--sand);border:1px solid var(--hair2);box-shadow:none;border-radius:10px}
+.idxpbar,.idxpbar i{border-radius:0}
+.idxpbar i{background:var(--sand);box-shadow:none}
+.idlv{background:var(--sand)}
+.idav{box-shadow:0 0 0 1px var(--hair2)!important;border-radius:8px;border-color:#100e14}
+.idav img{border-radius:6px}
+.idban{background-color:#100e14}
+.mi em{border-radius:3px}
+.ms{color:var(--hair2);font-weight:300}
+.sprog{background:var(--sand)}
+.idrecbox code{border-radius:6px}
+.arch .wtag rect{fill:#0c0b10;stroke:var(--sand);stroke-width:1}
+.arch .wtag .wnum{opacity:1}

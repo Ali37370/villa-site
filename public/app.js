@@ -46,7 +46,7 @@ const PN = { kick:"كيك", ig:"إنستقرام", x:"X", tt:"تيك توك", sc
 
 /* ---------------- words ---------------- */
 const T = {
- ar:{ dH:"تحدي الفلة اليومي", dP:"5 أسئلة كل يوم، نفسها للكل. تلعب مرة وحدة باليوم.", brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", meet:"تعرّف عليهم ↓", footP:"خمسة ستريمرز، بيت واحد. من الشقة إلى الفلة.", nowPlaying:"يشتغل الحين: كليب من قناة", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
+ ar:{ room:"غرفة", lvl0:"الدور الأرضي", lvl1:"الدور الأول", lvl2:"السطح", villaCap:"الواجهة الأمامية", dH:"تحدي الفلة اليومي", dP:"5 أسئلة كل يوم، نفسها للكل. تلعب مرة وحدة باليوم.", brand:"قروب الفلة", kicker:"خمسة ستريمرز · بيت واحد", meet:"تعرّف عليهم ↓", footP:"خمسة ستريمرز، بيت واحد. من الشقة إلى الفلة.", nowPlaying:"يشتغل الحين: كليب من قناة", followersL:"متابع على كيك", sinceL:"على كيك من", enterVilla:"دخول الفلة", h1:"قروب <span>الفلة</span>", lead:"كانوا في شقة… والحين في فلة. خمسة ستريمرز، كل واحد بغرفته وبثه، وكلهم تحت سقف واحد.",
   total:"مجموع متابعين القروب على كيك", livenow:"لايف الحين", villa:"الفلة", hint:"اضغط على أي نافذة تفتح غرفة صاحبها", rnd:"دق الجرس… افتح لي غرفة عشوائية",
   membersH:"سكّان الفلة", race:"سباق المتابعين", clipsH:"كليبات الفلة", clipsP:"كل كليبات الفلة من كيك. اضغط وشغّل هنا.",
   schedH:"جدول البثوث", schedP:"بتوقيت السعودية", funH:"العب مع الفلة", voteH:"نجم الأسبوع", voteP:"صوت واحد كل أسبوع. مين أقوى واحد بالفلة هالأسبوع؟",
@@ -63,12 +63,12 @@ const T = {
   verified:"موثّق على كيك", noClips:"ما فيه كلبات للحين.", views:"مشاهدة", sortViews:"الأكثر مشاهدة", sortNew:"الأحدث", more:"عرض المزيد", clipCount:(n)=>`${n.toLocaleString("en-US")} كليب`,
   days:["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"], today:"اليوم", noStream:"ما فيه بث", schedEmpty:"الجدول ينضاف من لوحة التحكم.",
   voted:"صوّتت لـ", voteDone:"شكرًا! صوتك انحسب لهالأسبوع.", voteErr:"ما قدرنا نحسب صوتك، جرّب بعد شوي.", voteOff:"التصويت يشتغل لما ينرفع الموقع.", votes:"صوت",
-  right:"صح! 🔥", wrong:"لا، هذا كليب ", score:(a,b)=>`نتيجتك ${a} من ${b}`,
+  right:"صح!", wrong:"لا، هذا كليب ", score:(a,b)=>`نتيجتك ${a} من ${b}`,
   back:"→ رجوع للفلة", about:"عنه", accounts:"حساباته", neighbours:"جيرانه في الفلة", copy:"انسخ رابط صفحته", copied:"انتسخ الرابط ✓",
   followOn:n=>`تابع ${n} على كيك`, rank:"ترتيبه في القروب بعدد المتابعين", share:"من مجموع متابعين القروب", since:"على كيك من", kickF:"متابع على كيك",
   hisClips:"كليباته", hisSched:"مواعيد بثه", liveNowRoom:"لايف الحين", watchNow:"شاهد البث", noSponsors:"",
   months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], clip:"كليب" },
- en:{ dH:"The Villa daily challenge", dP:"5 questions a day, the same for everyone. One try a day.", brand:"The Villa", kicker:"Five streamers · one house", meet:"Meet them ↓", footP:"Five streamers, one house. From the apartment to the villa.", nowPlaying:"Now playing: a clip from", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
+ en:{ room:"ROOM", lvl0:"Ground floor", lvl1:"First floor", lvl2:"Roof", villaCap:"Front elevation", dH:"The Villa daily challenge", dP:"5 questions a day, the same for everyone. One try a day.", brand:"The Villa", kicker:"Five streamers · one house", meet:"Meet them ↓", footP:"Five streamers, one house. From the apartment to the villa.", nowPlaying:"Now playing: a clip from", followersL:"followers on Kick", sinceL:"On Kick since", enterVilla:"Enter the villa", h1:"The <span>Villa</span>", lead:"They shared an apartment. Now they share a villa. Five streamers, each with his own room and stream, all under one roof.",
   total:"Group followers on Kick", livenow:"Live now", villa:"VILLA", hint:"Tap any window to open that member's room", rnd:"Ring the bell… open a random room",
   membersH:"The residents", race:"Follower race", clipsH:"Villa clips", clipsP:"Every villa clip from Kick. Tap to play right here.",
   schedH:"Stream schedule", schedP:"Saudi time", funH:"Play with the Villa", voteH:"Star of the week", voteP:"One vote per week. Who's the best in the villa this week?",
@@ -85,7 +85,7 @@ const T = {
   verified:"Verified on Kick", noClips:"No clips yet.", views:"views", sortViews:"Most viewed", sortNew:"Newest", more:"Show more", clipCount:(n)=>`${n.toLocaleString("en-US")} clips`,
   days:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"], today:"Today", noStream:"No stream", schedEmpty:"The schedule is added from the dashboard.",
   voted:"You voted for ", voteDone:"Thanks! Your vote counts for this week.", voteErr:"Couldn't count your vote, try again soon.", voteOff:"Voting works once the site is live.", votes:"votes",
-  right:"Correct! 🔥", wrong:"Nope, this is a clip from ", score:(a,b)=>`Score ${a} of ${b}`,
+  right:"Correct!", wrong:"Nope, this is a clip from ", score:(a,b)=>`Score ${a} of ${b}`,
   back:"← Back to the villa", about:"About", accounts:"Accounts", neighbours:"His neighbours", copy:"Copy his page link", copied:"Link copied ✓",
   followOn:n=>`Follow ${n} on Kick`, rank:"Rank in the group by followers", share:"Of the group's followers", since:"On Kick since", kickF:"Kick followers",
   hisClips:"His clips", hisSched:"His stream times", liveNowRoom:"Live now", watchNow:"Watch the stream",
@@ -168,15 +168,15 @@ function renderHero() {
     </article>`; }).join("");
 }
 function renderWins() {
-  $("wins").innerHTML = M.map((m, i) => { const [x, y] = W[i], lv = isLive(m);
+  $("wins").innerHTML = M.map((m, i) => { const [x, y] = W[i], lv = isLive(m), n = String(i + 1).padStart(2, "0");
     return `<g class="win${lv ? " live" : ""}" tabindex="0" role="button" aria-label="${esc(nm(m))}" data-room="${m.id}" transform="translate(${x} ${y})">
-      <g class="lit" style="animation-delay:${.4 + i * .4}s"><ellipse class="glow" cx="0" cy="0" rx="120" ry="90" fill="url(#redg)" opacity=".5"/>
-      <rect x="-74" y="-62" width="148" height="124" rx="10" fill="#0a0910"/>
-      <image href="${logo(m)}" x="-70" y="-70" width="140" height="140" clip-path="url(#cw)" preserveAspectRatio="xMidYMid slice"/>
-      <rect class="frame" x="-74" y="-62" width="148" height="124" rx="10" fill="none" stroke="${lv ? "#e3262f" : "#e6b65e"}" stroke-width="3"/></g>
-      <rect x="-74" y="66" width="148" height="10" rx="3" fill="#3d3746"/>
-      <g class="lv"><rect x="-34" y="-78" width="68" height="26" rx="13" fill="#e3262f"/><text x="0" y="-60" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${t("live")}</text></g>
-      <g class="tag"><rect x="-86" y="-112" width="172" height="30" rx="15" fill="#0c0b10" stroke="#e6b65e"/><text x="0" y="-92" text-anchor="middle" font-size="15" font-weight="700" fill="#f4efe6">${esc(short(m))}</text></g></g>`; }).join("");
+      <rect x="-74" y="-62" width="148" height="124" class="wbg"/>
+      <image class="wimg" href="${photo(m)}" x="-68" y="-56" width="136" height="112" clip-path="url(#cw)" preserveAspectRatio="xMidYMid slice"/>
+      <rect class="frame" x="-74" y="-62" width="148" height="124"/><rect class="frame2" x="-68" y="-56" width="136" height="112"/>
+      <line class="sill" x1="-84" y1="66" x2="84" y2="66"/><line class="sill" x1="-80" y1="71" x2="80" y2="71"/>
+      <text class="wlab" x="0" y="90" text-anchor="middle">${esc(short(m))}</text>
+      <g class="wtag"><rect x="-74" y="-62" width="60" height="17"/><text class="wnum" x="-44" y="-49.5" text-anchor="middle">${t("room")} ${n}</text></g>
+      <g class="lv"><rect x="20" y="-80" width="54" height="18"/><text x="47" y="-67" text-anchor="middle">LIVE</text></g></g>`; }).join("");
 }
 
 /* ---------------- members ---------------- */
@@ -390,7 +390,7 @@ function renderRoom(i) {
    <div class="r-grid"><div><h2>${t("about")}</h2><p class="r-bio">${esc(rbio(m))}</p><h2>${t("accounts")}</h2>
      <div class="soc">${m.soc.map(([k, h]) => { const p = P[k]; return `<a href="${p[3](h)}" target="_blank" rel="noopener"><i style="background:${p[1]}">${p[2]}</i><span>${S.lang === "ar" ? PN[k] : p[0]}<small>${esc(h)}</small></span></a>`; }).join("")}</div>
      <a class="btn k wide" href="${kickUrl(m)}">${t("followOn")(short(m))}</a><button class="btn g wide" type="button" id="share">${t("copy")}</button></div>
-    <aside><h2>${t("neighbours")}</h2><div class="nb">${M.filter((o) => o !== m).map((o) => `<a href="#${o.id}"><span class="av" style="background-image:url('${photo(o)}')"></span><span><b>${esc(nm(o))}</b><small class="ltr">@${o.hd}${isLive(o) ? " · 🔴 " + t("live") : ""}</small></span></a>`).join("")}</div></aside></div>
+    <aside><h2>${t("neighbours")}</h2><div class="nb">${M.filter((o) => o !== m).map((o) => `<a href="#${o.id}"><span class="av" style="background-image:url('${photo(o)}')"></span><span><b>${esc(nm(o))}</b><small class="ltr">@${o.hd}${isLive(o) ? " · ● " + t("live") : ""}</small></span></a>`).join("")}</div></aside></div>
    ${clips.length ? `<div class="r-sec"><h2 style="font-size:30px;margin-bottom:14px">${t("hisClips")}</h2><div class="cgrid">${clips.map((c) => clipCard(c, false)).join("")}</div></div>` : ""}
    ${hasSched ? `<div class="r-sec"><h2 style="font-size:30px;margin-bottom:14px">${t("hisSched")}</h2><div class="week" id="rweek"></div></div>` : ""}
    <div class="r-pager"><a class="btn g" href="#${prev.id}">${S.lang === "ar" ? "→ " + esc(short(prev)) : "← " + esc(short(prev))}</a><a class="btn g" href="#${next.id}">${S.lang === "ar" ? esc(short(next)) + " ←" : esc(short(next)) + " →"}</a></div></div>`;

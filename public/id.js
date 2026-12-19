@@ -140,7 +140,7 @@ function card(p, mine) {
     <div class="idstats">
       <div class="big"><b class="ltr">${V.fmt(p.total)}</b><span>${esc(t("points"))}</span></div>
       <div class="big"><b class="ltr">#${V.fmt(p.rank)}</b><span>${esc(t("rank"))} <small class="ltr">${esc(t("of"))} ${V.fmt(p.players)}</small></span></div>
-      <div><b class="ltr">🔥 ${p.streak}</b><span>${esc(t("streak"))}</span></div>
+      <div><b class="ltr">${p.streak}</b><span>${esc(t("streak"))}</span></div>
       <div><b class="ltr">${p.best_streak}</b><span>${esc(t("bestStreak"))}</span></div>
       <div><b class="ltr">${p.days}</b><span>${esc(t("days"))}</span></div>
       <div><b class="ltr">${p.best_daily}/5</b><span>${esc(t("bestDaily"))}</span></div>

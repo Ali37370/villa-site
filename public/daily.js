@@ -158,7 +158,7 @@ async function makeCard() {
     x.fillStyle = "#a7a0b0"; x.font = "600 30px 'IBM Plex Sans Arabic'";
     x.fillText(`${t("fav")}: ${V.nm(m)}`, W / 2, nick ? 1165 : 1110);
     const p = (V.id && V.id.me()) || G.player;
-    if (p && p.total) { x.fillStyle = "#e6b65e"; x.font = "700 28px 'IBM Plex Sans Arabic'"; x.fillText(`🔥 ${p.streak} ${t("st1")}  ·  ⭐ ${p.total} ${t("st2")}`, W / 2, nick ? 1218 : 1165); }
+    if (p && p.total) { x.fillStyle = "#e6b65e"; x.font = "700 28px 'IBM Plex Sans Arabic'"; x.fillText(`${p.streak} ${t("st1")}   |   ${p.total} ${t("st2")}`, W / 2, nick ? 1218 : 1165); }
     x.direction = "ltr"; x.fillStyle = "rgba(244,239,230,.55)"; x.font = "400 34px 'Bebas Neue'"; x.fillText("GROUP-ALVILLA.NETLIFY.APP", W / 2, H - 58);
     F.blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
     if (F.url) URL.revokeObjectURL(F.url); F.url = URL.createObjectURL(F.blob);

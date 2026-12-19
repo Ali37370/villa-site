@@ -58,7 +58,7 @@ onScroll();
 /* marquee */
 function marquee() {
   const tr = $("mtrack"); if (!tr) return;
-  const one = V.M.map((m) => `<span class="mi"><img src="${V.logo(m)}" alt=""><b>${V.esc(V.nm(m))}</b><small class="ltr">@${V.esc(m.hd)}</small>${V.isLive(m) ? `<em><i class="dot"></i>${t("live")}</em>` : ""}</span><span class="ms">✦</span>`).join("");
+  const one = V.M.map((m) => `<span class="mi"><img src="${V.logo(m)}" alt=""><b>${V.esc(V.nm(m))}</b><small class="ltr">@${V.esc(m.hd)}</small>${V.isLive(m) ? `<em><i class="dot"></i>${t("live")}</em>` : ""}</span><span class="ms">/</span>`).join("");
   tr.innerHTML = one + one + one;
 }
 
