@@ -687,3 +687,17 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .idedit .btn.big{margin-top:10px}
 .idtag{margin:22px 0 0;text-align:center;font-family:Lalezar,sans-serif;font-size:20px;color:var(--sand);opacity:.85}
 @media(max-width:600px){.idstats{grid-template-columns:repeat(2,minmax(0,1fr))}.idban{height:150px}.idav{width:88px;height:88px}.idhead{margin-top:-46px}}
+
+/* favourite member picker: all five visible, portrait photo, full name under it */
+.ffav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.ffav button{display:grid!important;justify-items:stretch!important;gap:6px;padding:0!important;background:none!important;border:0!important;transform:none!important;cursor:pointer;color:var(--mut);font:600 12px/1.25 inherit;font-family:inherit;text-align:center}
+.ffav .fbox{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#14111a;border:2px solid #2c2633;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ffav .fph,.idmodal .ffav .fph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none;object-fit:cover;object-position:center 15%;border-radius:0;background:none;filter:grayscale(.35) brightness(.75);transition:filter .2s,transform .3s}
+.ffav .fck{position:absolute;bottom:6px;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:var(--sand);box-shadow:0 4px 10px rgba(0,0,0,.4);opacity:0;transform:scale(.4);transition:.2s}
+.ffav .fck::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #1a1206;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ffav span{min-height:2.5em}
+.ffav button:hover .fph{filter:none}
+.ffav button[aria-pressed=true] .fbox{border-color:var(--sand);box-shadow:0 0 0 3px rgba(230,182,94,.22),0 10px 24px rgba(230,182,94,.18);transform:translateY(-3px)}
+.ffav button[aria-pressed=true] .fph{filter:none;transform:scale(1.06)}
+.ffav button[aria-pressed=true] .fck{opacity:1;transform:none}
+.ffav button[aria-pressed=true] span{color:var(--sand)}

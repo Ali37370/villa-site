@@ -58,7 +58,7 @@ function chip() {
 }
 
 /* ---------- join / recover ---------- */
-const favPicker = (sel) => `<div class="ffav idfav">${V.M.map((m) => `<button type="button" data-idfav="${m.slug}" aria-pressed="${sel === m.slug}" aria-label="${esc(V.nm(m))}"><img src="${V.photo(m)}" alt=""><span>${esc(V.short(m))}</span></button>`).join("")}</div>`;
+const favPicker = (sel) => `<div class="ffav idfav">${V.M.map((m) => `<button type="button" data-idfav="${m.slug}" aria-pressed="${sel === m.slug}" aria-label="${esc(V.nm(m))}"><b class="fbox"><img class="fph" src="${m.full || V.photo(m)}" alt="" loading="lazy"><i class="fck" aria-hidden="true"></i></b><span>${esc(V.short(m))}</span></button>`).join("")}</div>`;
 function joinForm() {
   let fav = ""; try { fav = localStorage.getItem("villa_fav") || ""; } catch (e) {}
   let nick = ""; try { nick = localStorage.getItem("villa_nick") || ""; } catch (e) {}

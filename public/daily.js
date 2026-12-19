@@ -116,7 +116,7 @@ function fan() {
   box.innerHTML = `<h3>${esc(t("fanH"))}</h3><p>${esc(t("fanP"))}</p>
     <label class="flabel">${esc(t("nickL"))}<input id="fnick" maxlength="20" placeholder="${esc(t("nickP"))}" value="${esc(F.nick)}" autocomplete="nickname"></label>
     <span class="flabel">${esc(t("favL"))}</span>
-    <div class="ffav">${V.M.map((m) => `<button type="button" data-fav="${m.slug}" aria-pressed="${F.fav === m.slug}" aria-label="${esc(V.nm(m))}"><img src="${V.photo(m)}" alt=""><span>${esc(V.short(m))}</span></button>`).join("")}</div>
+    <div class="ffav">${V.M.map((m) => `<button type="button" data-fav="${m.slug}" aria-pressed="${F.fav === m.slug}" aria-label="${esc(V.nm(m))}"><b class="fbox"><img class="fph" src="${m.full || V.photo(m)}" alt="" loading="lazy"><i class="fck" aria-hidden="true"></i></b><span>${esc(V.short(m))}</span></button>`).join("")}</div>
     <button class="btn r big" type="button" id="fgen">${esc(t("gen"))}</button>
     <div class="fout" id="fout" hidden><img id="fimg" alt=""><div class="fbtns"><a class="btn k" id="fdl" download="villa-card.png">${esc(t("dl"))}</a><button class="btn g" type="button" id="fsh" hidden>${esc(t("share"))}</button></div></div>`;
   if (F.url) showCard();
