@@ -7,7 +7,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const toast = (m) => { const e = $("toast"); e.textContent = m; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2400); };
 const blank = () => ({ members: Object.fromEntries(MEM.map(([s]) => [s, { bio_ar: "", bio_en: "", photo: "", clips: [] }])), schedule: [], gallery: [], sponsors: [], products: [], quotes: [], announce: { ar: "", en: "", link: "" }, contact: "", vote: true });
 let D = blank(), dirty = false, tab = "members";
-const TABS = [["members","الأعضاء"],["schedule","الجدول"],["gallery","المعرض"],["quotes","مين قالها"],["partners","الرعاة والمتجر"],["general","الإعلان والتصويت"],["fans","الجمهور"]];
+const TABS = [["members","الأعضاء"],["schedule","الجدول"],["gallery","المعرض"],["quotes","مين قالها"],["partners","الرعاة والمتجر"],["general","الإعلان والتصويت"],["fans","الجمهور"],["news","الأخبار"]];
 
 function mark() { dirty = true; $("status").textContent = "فيه تعديلات ما انحفظت"; }
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
@@ -82,6 +82,7 @@ function render() {
   $("atabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" aria-pressed="${k === tab}" data-tab="${k}">${l}</button>`).join("");
   $("pane").innerHTML = P[tab]();
   if (tab === "fans") loadFans();
+  if (tab === "news") loadNews();
 }
 $("atabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; render(); } });
 
@@ -157,4 +158,46 @@ $("pane").addEventListener("click", async (e) => {
   const j = await r.json(); toast(j.ok ? "تم ✓" : "ما زبط: " + (j.error || "")); loadFans($("fq") && $("fq").value);
 });
 $("pane").addEventListener("keydown", (e) => { if (e.target.id === "fq" && e.key === "Enter") loadFans(e.target.value); });
+
+/* ---------- news (أخبار الفلة) ---------- */
+let NW = { items: [], edit: null };
+const blankNews = () => ({ id: null, title: "", body: "", member: "", image: "", link: "", pinned: false });
+P.news = () => { const e = NW.edit || blankNews();
+  return `<div class="card"><h2>${e.id ? "عدّل الخبر" : "خبر جديد"}</h2><p class="hint">ينزل في قسم «أخبار الفلة» بالموقع على طول. المثبّت يطلع أول.</p>
+  <label>العنوان</label><input id="nw_title" maxlength="120" value="${esc(e.title)}" placeholder="مثلاً: بث جماعي الليلة الساعة 10…">
+  <label>التفاصيل (اختياري)</label><textarea id="nw_body" maxlength="2000" rows="4">${esc(e.body)}</textarea>
+  <label>من مين؟</label><select id="nw_member"><option value="">الفلة (كلهم)</option>${MEM.map(([s, n]) => `<option value="${s}" ${s === e.member ? "selected" : ""}>${n}</option>`).join("")}</select>
+  <label>رابط (اختياري، يبدأ بـ https)</label><input id="nw_link" dir="ltr" value="${esc(e.link)}" placeholder="https://kick.com/…">
+  <label>صورة (اختياري)</label><div class="row">${e.image ? `<img src="${esc(e.image)}" alt="" style="height:60px;border-radius:6px">` : ""}<button class="btn g" type="button" id="nw_img">${e.image ? "غيّر الصورة" : "ارفع صورة"}</button>${e.image ? `<button class="btn g" type="button" id="nw_noimg">شيل الصورة</button>` : ""}</div>
+  <label class="chk"><input type="checkbox" id="nw_pin" ${e.pinned ? "checked" : ""}> ثبّته فوق</label>
+  <div class="row"><button class="btn" type="button" id="nw_save">${e.id ? "احفظ التعديل" : "انشر الخبر"}</button>${e.id ? `<button class="btn g" type="button" id="nw_cancel">إلغاء</button>` : ""}</div></div>
+  <div class="card"><h2>الأخبار المنشورة</h2><div id="nw_list">…</div></div>`; };
+function nwRead() { const e = NW.edit || blankNews(); return { ...e, title: $("nw_title").value, body: $("nw_body").value, member: $("nw_member").value, link: $("nw_link").value.trim(), pinned: $("nw_pin").checked }; }
+async function loadNews() {
+  const box = $("nw_list"); if (!box) return;
+  try { const r = await fetch("/api/news?n=50&t=" + Date.now()); const j = await r.json(); NW.items = j.items || [];
+    box.innerHTML = NW.items.length ? NW.items.map((n) => `<div class="row nwrow"><b>${n.pinned ? "[مثبّت] " : ""}${esc(n.title)}</b><small>${esc(new Date(n.created_at).toLocaleString("en-GB"))}</small>
+      <button class="btn g" type="button" data-nwedit="${n.id}">عدّل</button><button class="del" type="button" data-nwdel="${n.id}">حذف</button></div>`).join("") : "ما فيه أخبار للحين.";
+  } catch (e) { box.textContent = "ما قدرنا نجيب الأخبار."; }
+}
+$("pane").addEventListener("click", async (e) => {
+  const id = e.target.id;
+  if (id === "nw_img") { const u = await upload(1400); if (u) { NW.edit = { ...nwRead(), image: u }; render(); } return; }
+  if (id === "nw_noimg") { NW.edit = { ...nwRead(), image: "" }; render(); return; }
+  if (id === "nw_cancel") { NW.edit = null; render(); return; }
+  if (id === "nw_save") {
+    const body = nwRead(); if (body.title.trim().length < 2) { toast("اكتب عنوان للخبر"); return; }
+    e.target.disabled = true;
+    const r = await fetch("/api/news", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({})); e.target.disabled = false;
+    if (j.ok) { toast(body.id ? "انحفظ التعديل ✓" : "انتشر الخبر ✓"); NW.edit = null; render(); } else toast("ما زبط: " + (j.error || r.status));
+    return;
+  }
+  const ed = e.target.closest("[data-nwedit]");
+  if (ed) { const n = NW.items.find((x) => String(x.id) === ed.dataset.nwedit); if (n) { NW.edit = { id: n.id, title: n.title, body: n.body, member: n.member || "", image: n.image || "", link: n.link || "", pinned: n.pinned }; render(); scrollTo(0, 0); } return; }
+  const dl = e.target.closest("[data-nwdel]");
+  if (dl) { if (!confirm("تحذف هالخبر؟ ما يرجع.")) return;
+    const r = await fetch("/api/news", { method: "DELETE", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ id: +dl.dataset.nwdel }) });
+    const j = await r.json().catch(() => ({})); toast(j.ok ? "انحذف ✓" : "ما زبط"); loadNews(); }
+});
 }
