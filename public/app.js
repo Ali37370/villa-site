@@ -357,14 +357,34 @@ $("sopts").addEventListener("click", (e) => { const b = e.target.closest("[data-
 $("snext").onclick = newSaid;
 
 /* ---------------- gallery, partners, follow, story ---------------- */
+let galAlbum = "";
+const galList = () => { const g = (S.data && S.data.gallery) || []; return galAlbum ? g.filter((p) => (p.album || "").trim() === galAlbum) : g; };
 function renderGallery() {
   const g = (S.data && S.data.gallery) || [];
   $("gallery").hidden = !g.length;
-  $("gal").innerHTML = g.map((p, i) => `<button type="button" data-ph="${i}"><img src="${esc(p.url)}" alt="${esc(p.cap)}" loading="lazy">${p.cap ? `<span>${esc(p.cap)}</span>` : ""}</button>`).join("");
+  const albums = [...new Set(g.map((p) => (p.album || "").trim()).filter(Boolean))];
+  if (galAlbum && !albums.includes(galAlbum)) galAlbum = "";
+  $("galtabs").hidden = !albums.length;
+  $("galtabs").innerHTML = albums.length ? [["", t("all"), g.length], ...albums.map((a) => [a, a, g.filter((p) => (p.album || "").trim() === a).length])]
+    .map(([k, l, n]) => `<button type="button" data-alb="${esc(k)}" aria-pressed="${galAlbum === k}">${esc(l)} <small class="ltr">${n}</small></button>`).join("") : "";
+  $("gal").innerHTML = galList().map((p, i) => `<button type="button" data-ph="${i}"><img src="${esc(p.url)}" alt="${esc(p.cap)}" loading="lazy">${p.cap ? `<span>${esc(p.cap)}</span>` : ""}</button>`).join("");
 }
-$("gal").addEventListener("click", (e) => { const b = e.target.closest("[data-ph]"); if (!b) return; const p = S.data.gallery[+b.dataset.ph]; closeModal();
-  const d = document.createElement("div"); d.className = "modal"; d.innerHTML = `<div class="box"><div class="mt"><b>${esc(p.cap)}</b><button class="x" type="button" aria-label="close">×</button></div><img src="${esc(p.url)}" alt="${esc(p.cap)}"></div>`;
-  document.body.appendChild(d); d.querySelector(".x").onclick = closeModal; d.addEventListener("click", (ev) => { if (ev.target === d) closeModal(); }); });
+$("galtabs").addEventListener("click", (e) => { const b = e.target.closest("[data-alb]"); if (!b) return; galAlbum = b.dataset.alb; renderGallery(); });
+function openPhoto(i) {
+  const list = galList(), p = list[i]; if (!p) return; closeModal();
+  const d = document.createElement("div"); d.className = "modal galbox";
+  d.innerHTML = `<div class="box"><div class="mt"><b>${esc(p.cap)}${p.album ? ` <small>${esc(p.album)}</small>` : ""}</b><span class="ltr gcount">${i + 1} / ${list.length}</span><button class="x" type="button" aria-label="close">×</button></div>
+    <div class="gstage"><img src="${esc(p.url)}" alt="${esc(p.cap)}">${list.length > 1 ? `<button class="gnav gprev" type="button" aria-label="السابقة">‹</button><button class="gnav gnext" type="button" aria-label="التالية">›</button>` : ""}</div></div>`;
+  document.body.appendChild(d);
+  const go = (k) => openPhoto((i + k + list.length) % list.length);
+  d.querySelector(".x").onclick = closeModal;
+  d.addEventListener("click", (ev) => { if (ev.target === d) closeModal(); if (ev.target.closest(".gnext")) go(document.dir === "rtl" ? -1 : 1); if (ev.target.closest(".gprev")) go(document.dir === "rtl" ? 1 : -1); });
+  d.tabIndex = -1; d.focus();
+  d.addEventListener("keydown", (ev) => { if (ev.key === "ArrowLeft") go(document.dir === "rtl" ? 1 : -1); if (ev.key === "ArrowRight") go(document.dir === "rtl" ? -1 : 1); });
+  let x0 = null; d.addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+  d.addEventListener("touchend", (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(dx < 0 ? (document.dir === "rtl" ? -1 : 1) : (document.dir === "rtl" ? 1 : -1)); x0 = null; });
+}
+$("gal").addEventListener("click", (e) => { const b = e.target.closest("[data-ph]"); if (b) openPhoto(+b.dataset.ph); });
 function renderPartners() {
   const sp = (S.data && S.data.sponsors) || [], pr = (S.data && S.data.products) || [];
   $("spons").innerHTML = sp.map((s) => `<a class="spon" href="${esc(s.link || "#")}" ${s.link ? 'target="_blank" rel="noopener sponsored"' : ""}>${s.logo ? `<img src="${esc(s.logo)}" alt="">` : ""}${esc(s.name)}</a>`).join("");

@@ -17,7 +17,7 @@ export default async (req) => {
   }
   const schedule = arr(b.schedule, 60).filter((s) => s && MEMBERS.includes(s.m) && Number.isInteger(s.d) && s.d >= 0 && s.d <= 6 && /^\d{2}:\d{2}$/.test(s.t))
     .map((s) => ({ m: s.m, d: s.d, t: s.t, title: str(s.title, 60) }));
-  const gallery = arr(b.gallery, 80).map((g) => ({ url: img(g && g.url), cap: str(g && g.cap, 80) })).filter((g) => g.url);
+  const gallery = arr(b.gallery, 80).map((g) => ({ url: img(g && g.url), cap: str(g && g.cap, 80), album: str(g && g.album, 30) })).filter((g) => g.url);
   const sponsors = arr(b.sponsors, 20).map((s) => ({ name: str(s && s.name, 40), logo: img(s && s.logo), link: url(s && s.link) })).filter((s) => s.name);
   const products = arr(b.products, 30).map((p) => ({ name: str(p && p.name, 50), price: str(p && p.price, 20), img: img(p && p.img), link: url(p && p.link) })).filter((p) => p.name);
   const quotes = arr(b.quotes, 60).map((q) => ({ m: MEMBERS.includes(q && q.m) ? q.m : "", text: str(q && q.text, 140) })).filter((q) => q.m && q.text);

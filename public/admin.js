@@ -58,9 +58,12 @@ const P = {
   schedule: () => `<div class="box"><h2>جدول البثوث</h2><p class="hintx">كل سطر موعد بث أسبوعي، بتوقيت السعودية.</p>
     ${D.schedule.map((r, i) => `<div class="row" data-i="${i}">${memSel(r.m, "m")}<select data-k="d">${DAYS.map((d, j) => `<option value="${j}" ${j === r.d ? "selected" : ""}>${d}</option>`).join("")}</select><input type="time" data-k="t" value="${esc(r.t)}"><input data-k="title" placeholder="وش البث؟ (اختياري)" value="${esc(r.title)}"><button class="del" type="button" data-act="delrow" data-list="schedule" data-i="${i}">حذف</button></div>`).join("")}
     <button class="btn g add" type="button" data-act="addsched">+ أضف موعد</button></div>`,
-  gallery: () => `<div class="box"><h2>معرض الفلة</h2><p class="hintx">صور من داخل الفلة والبثوث. ترتّبها بالأسهم.</p>
-    <div class="gl">${D.gallery.map((g, i) => `<div class="gi" data-i="${i}"><div class="im" style="background-image:url('${esc(g.url)}')"></div><input data-k="cap" placeholder="وصف الصورة" value="${esc(g.cap)}"><div class="ctl"><button type="button" data-act="up" data-i="${i}" aria-label="قدّم">▲</button><button type="button" data-act="down" data-i="${i}" aria-label="أخّر">▼</button><button type="button" data-act="delrow" data-list="gallery" data-i="${i}" aria-label="حذف" style="color:#ff7b7b">✕</button></div></div>`).join("")}</div>
-    <button class="btn g add" type="button" data-act="addphoto">+ أضف صورة</button></div>`,
+  gallery: () => { const SUG = ["داخل الفلة", "البثوث", "الطلعات", "الطبخ", "المقالب", ...MEM.map((m) => m[1])];
+    const albums = [...new Set([...D.gallery.map((g) => (g.album || "").trim()).filter(Boolean), ...SUG])];
+    return `<div class="box"><h2>معرض الفلة</h2><p class="hintx">صور من داخل الفلة والبثوث. اكتب لكل صورة <b>القسم</b> (مثل: الطلعات، البثوث، أو اسم العضو)، والموقع يقسّم المعرض لأقسام تلقائياً. ترتّبها بالأسهم.</p>
+    <datalist id="albums">${albums.map((a) => `<option value="${esc(a)}">`).join("")}</datalist>
+    <div class="gl">${D.gallery.map((g, i) => `<div class="gi" data-i="${i}"><div class="im" style="background-image:url('${esc(g.url)}')"></div><input data-k="cap" placeholder="وصف الصورة" value="${esc(g.cap)}"><input data-k="album" list="albums" placeholder="القسم (مثل: الطلعات)" value="${esc(g.album || "")}" maxlength="30"><div class="ctl"><button type="button" data-act="up" data-i="${i}" aria-label="قدّم">▲</button><button type="button" data-act="down" data-i="${i}" aria-label="أخّر">▼</button><button type="button" data-act="delrow" data-list="gallery" data-i="${i}" aria-label="حذف" style="color:#ff7b7b">✕</button></div></div>`).join("")}</div>
+    <button class="btn g add" type="button" data-act="addphoto">+ أضف صورة</button></div>`; },
   quotes: () => `<div class="box"><h2>مين قالها؟</h2><p class="hintx">جمل حقيقية قالوها في البثوث، الزوار يخمّنون مين قالها. لازم تكون جملة قالها فعلًا.</p>
     ${D.quotes.map((q, i) => `<div class="row" data-i="${i}">${memSel(q.m, "m")}<input data-k="text" placeholder="الجملة" value="${esc(q.text)}" style="grid-column:span 2"><button class="del" type="button" data-act="delrow" data-list="quotes" data-i="${i}">حذف</button></div>`).join("")}
     <button class="btn g add" type="button" data-act="addquote">+ أضف جملة</button></div>`,
@@ -111,7 +114,7 @@ $("pane").addEventListener("click", async (e) => { const b = e.target.closest("[
   if (a === "addquote") { D.quotes.push({ m: "osamah", text: "" }); mark(); render(); }
   if (a === "addspon") { D.sponsors.push({ name: "", logo: "", link: "" }); mark(); render(); }
   if (a === "addprod") { D.products.push({ name: "", price: "", img: "", link: "" }); mark(); render(); }
-  if (a === "addphoto") { const u = await upload(1800); if (u) { D.gallery.push({ url: u, cap: "" }); mark(); render(); } }
+  if (a === "addphoto") { const u = await upload(1800); if (u) { const last = D.gallery.length ? D.gallery[D.gallery.length - 1].album || "" : ""; D.gallery.push({ url: u, cap: "", album: last }); mark(); render(); } }
   if (a === "logo") { const u = await upload(400); if (u) { D.sponsors[i].logo = u; mark(); render(); } }
   if (a === "pimg") { const u = await upload(900); if (u) { D.products[i].img = u; mark(); render(); } }
   if (a === "delrow") { D[b.dataset.list].splice(i, 1); mark(); render(); }

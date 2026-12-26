@@ -900,3 +900,14 @@ a,button,[role=button],input,label{touch-action:manipulation}
 .ndot{position:relative}
 .ndot::after{content:"";position:absolute;top:2px;inset-inline-end:-8px;width:7px;height:7px;border-radius:50%;background:var(--red)}
 @media(max-width:900px){.nlist{grid-template-columns:1fr}}
+
+/* gallery albums + photo viewer */
+.galtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.galtabs small{opacity:.6;font-size:11px}
+.galbox .mt{display:flex;align-items:center;gap:10px}
+.galbox .mt b small{color:var(--mut);font-weight:500;margin-inline-start:6px}
+.gcount{margin-inline-start:auto;color:var(--mut);font-size:13px}
+.gstage{position:relative}
+.gstage img{display:block;margin:auto}
+.gnav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:8px;border:1px solid var(--hair2);background:rgba(12,11,16,.7);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.gprev{inset-inline-start:8px}.gnext{inset-inline-end:8px}
